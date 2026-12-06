@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "pkb-rocks/plektra",
-  "count": 49,
+  "count": 51,
   "weeks": [
     {
       "week": 1786838400,
@@ -200,7 +200,7 @@
     },
     {
       "week": 1795910400,
-      "total": 2,
+      "total": 4,
       "days": [
         0,
         1,
@@ -208,9 +208,9 @@
         0,
         0,
         0,
-        0
+        2
       ]
     }
   ],
-  "updated_at": "2026-12-02T03:17:02Z"
+  "updated_at": "2026-12-06T03:17:02Z"
 }

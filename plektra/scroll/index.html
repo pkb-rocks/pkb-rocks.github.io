@@ -6,17 +6,17 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b1220">
   <title>Section scroll · Plektra</title>
-  <meta name="description" content="Try four ways to move between sections in Plektra. Drag, tap or use the arrow keys to compare the motion.">
+  <meta name="description" content="Try ten ways to move between sections in Plektra. Drag, tap or use the arrow keys to compare the motion.">
   <link rel="icon" href="/plektra/assets/logo-nightly.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="scroll.css">
-  <script type="module" src="scroll.js"></script>
+  <link rel="stylesheet" href="scroll.css?v=2">
+  <script type="module" src="scroll.js?v=2"></script>
 </head>
 <body>
   <main>
     <header>
       <a class="brand" href="/"><img src="/plektra/assets/logo-nightly.svg" width="38" height="38" alt="">Plektra</a>
       <h1>Section scroll</h1>
-      <p id="guide">Drag up or down anywhere in the preview. Switch between A, B, C and D to compare how the highlight moves.</p>
+      <p id="guide">Drag up or down to move the highlight. Lift to hold any point, then switch motions to compare.</p>
     </header>
 
     <div id="preview" role="slider" aria-label="Settings section" aria-describedby="guide"
@@ -34,9 +34,31 @@
           <linearGradient id="ink" x1="0" x2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0"/><stop offset="0.5"/><stop offset="1"/>
           </linearGradient>
+          <radialGradient id="light">
+            <stop stop-color="#327aff" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#327aff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="spark" cx="30%" cy="24%" r="62%">
+            <stop stop-color="#f0fcff" stop-opacity=".85"/>
+            <stop offset=".22" stop-color="#b6edff" stop-opacity=".42"/>
+            <stop offset="1" stop-color="#b6edff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="fuse" color-interpolation-filters="sRGB" x="-14%" y="-14%" width="128%" height="128%">
+            <feGaussianBlur id="blur" stdDeviation="3"/>
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -7.5"/>
+          </filter>
         </defs>
+        <ellipse id="halo" fill="url(#light)"/>
         <g id="pills"></g>
-        <path id="liquid" fill="url(#ink)"/>
+        <g id="fluid" fill="url(#ink)" filter="url(#fuse)" visibility="hidden">
+          <rect id="base"/>
+          <rect id="destination"/>
+          <path id="liquid"/>
+          <path id="counter"/>
+          <path id="ribbon" fill="none" stroke="url(#ink)" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"/>
+        </g>
+        <path id="glint" fill="url(#spark)"/>
+        <path id="original" fill="url(#ink)"/>
         <g id="titles"></g>
         <g id="rail"></g>
         <g id="thumb">
@@ -48,6 +70,10 @@
     </div>
 
     <section class="choices" aria-label="Animation controls">
+      <div class="edition" role="group" aria-label="Animation set">
+        <button type="button" aria-pressed="true" id="new">New <span>A–F</span></button>
+        <button type="button" aria-pressed="false" id="old">Original <span>A–D</span></button>
+      </div>
       <fieldset>
         <legend>Motion</legend>
         <label><input type="radio" name="motion" value="A">
@@ -62,11 +88,29 @@
         <label><input type="radio" name="motion" value="D">
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 4H34A3 3 0 0 1 34 10C22 10 21 11 21 20S22 30 32 30A3 3 0 0 1 32 36H8A3 3 0 0 1 8 30C18 30 19 29 19 20S18 10 6 10A3 3 0 0 1 6 4"/></svg>
           <span>D</span>Fine thread</label>
+        <label><input type="radio" name="motion" value="E">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="4" width="34" height="6" rx="3"/><circle cx="16" cy="20" r="5.6"/><path d="M8 36H32A3 3 0 0 0 32 30C23 30 24 28 20 28S17 30 8 30A3 3 0 0 0 8 36"/></svg>
+          <span>E</span>Droplet</label>
+        <label><input type="radio" name="motion" value="F">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 4H34A3 3 0 0 1 34 10C10 10 39 30 32 30A3 3 0 0 1 32 36H8A3 3 0 0 1 8 30C30 30 5 10 6 10A3 3 0 0 1 6 4"/></svg>
+          <span>F</span>Ribbon</label>
       </fieldset>
+      <div class="timeline" role="group" aria-label="Frame controls">
+        <button id="prev" type="button" aria-label="Previous frame">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg>
+        </button>
+        <input id="scrub" type="range" min="0" max="60" step="1" value="0" aria-label="Swipe progress">
+        <output id="frame" for="scrub" aria-live="off">0 / 60</output>
+        <button id="next" type="button" aria-label="Next frame">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg>
+        </button>
+      </div>
       <div class="playback">
         <button type="button" id="replay">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.6 7M4 4v6h6"/></svg>
-          Replay
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path id="playIcon" d="M6 3.8 20 12 6 20.2Z"/>
+          </svg>
+          <span id="playLabel">Play</span>
         </button>
         <label class="speed"><input type="checkbox" id="slow" role="switch">Slow motion</label>
       </div>

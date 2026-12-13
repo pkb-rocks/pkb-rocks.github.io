@@ -1,4 +1,5 @@
-import { approach, clamp, contour, mix, release, releaseMs, smooth } from "./motion.mjs";
+import { clamp, contour, mix, pose, smooth } from "./motion.mjs?v=2";
+import * as original from "./original.mjs";
 
 const sections = [
   ["Typing", "Keyboards & Devices", "Modifiers", "SYM and layers", "Input Languages"],
@@ -56,7 +57,10 @@ const items = sections.map(([title, ...names]) => {
 
 let width, height, step, top, size;
 let current = 2, position = current, pull = 0, pointer = null;
-let transfer = null, play = null, frame = 0;
+let play = null, paused = null, frame = 0, classic = false;
+let from = 2, to = 1, progress = 0;
+const scrub = $("scrub");
+const steps = Number(scrub.max);
 
 function resize() {
   width = preview.clientWidth;
@@ -71,12 +75,17 @@ function resize() {
   render();
 }
 
+function drawPill(rect, {x, y, w, h}) {
+  attrs(rect, {x: x-w/2, y: y-h/2, width: w, height: h, rx: h/2});
+}
+
 function ink(t) {
-  return `rgb(${mix(37,36,t)} ${mix(38,76,t)} ${mix(42,164,t)})`;
+  if (classic) return `rgb(${mix(37,36,t)} ${mix(38,76,t)} ${mix(42,164,t)})`;
+  return `rgb(${mix(36, 39, t)} ${mix(40, 87, t)} ${mix(51, 191, t)})`;
 }
 
 function render() {
-  const {from, to, shape} = transfer ?? {};
+  const shape = classic ? originalPose(mode(), progress) : pose(mode(), progress);
   const p = Math.min(last - 1, Math.floor(position));
   const y = mix(items[p].offset, items[p + 1].offset, position - p);
   rows.style.transform = `translateY(${Math.min(135, height * .28) - y}px)`;
@@ -86,62 +95,110 @@ function render() {
     const weight = Math.exp(-(((i - position) / 2.1) ** 2));
     const scale = mix(.91 + .09 * weight, 1.36, strength);
     const font = size * scale;
-    const h = font * 1.86, w = (em + 1.53) * font;
+    const impact = i === to && !classic ? shape.impact : 0;
+    const h = font * 1.86 * (1 - impact * .5), w = (em + 1.53) * font * (1 + impact);
     const inset = Math.min(39 + (width * .20 + pull) * weight, width - w - 10);
     const x = width - inset - w / 2, y = top + i * step;
     attrs(label, {transform: `translate(${x} ${y}) scale(${font / 16})`,
-      fill: color > .25 ? "#e5eeff" : "#c4c6ce", opacity: .8 + .2 * weight});
-    attrs(pill, {x: x-w/2, y: y-h/2, width: w, height: h, rx: h/2, fill: ink(color)});
+      fill: classic ? (color > .25 ? "#e5eeff" : "#c4c6ce") : "#eef5ff",
+      opacity: classic ? .8 + .2 * weight : .72 + .11 * weight + .17 * color});
+    drawPill(pill, {x, y, w, h});
+    pill.setAttribute("fill", ink(color));
     attrs(dot, {cx: width-23, cy: y});
     return {x, y, w, h};
   });
-  if (shape) {
-    const a = boxes[from], b = boxes[to], sign = Math.sign(to - from);
-    attrs(gradient, {y1: a.y + sign*a.h/2, y2: b.y - sign*b.h/2});
-    // Keep the free tip the same colour as its source until contact.
+  const source = boxes[from], target = boxes[to];
+  const phase = shape.p ?? 0;
+  const glow = shape.light ?? 0;
+  attrs($("halo"), {
+    cx: mix(source.x, target.x, phase), cy: mix(source.y, target.y, phase),
+    rx: mix(source.w, target.w, phase) * .94, ry: step * (.68 + glow * .32),
+    opacity: classic ? 0 : .26 + .34 * glow
+  });
+  const sign = Math.sign(to - from);
+  attrs(gradient, {y1: source.y + sign*source.h/2, y2: target.y - sign*target.h/2});
+  const moving = progress > 0 && progress < 1;
+  $("fluid").setAttribute("visibility", moving && !classic ? "visible" : "hidden");
+  $("glint").setAttribute("opacity", "0");
+  $("original").removeAttribute("d");
+  if (moving && classic) {
     const tip = shape.end ? 1 - shape.end : shape.start;
-    const edge = shape.linked ? .5 : clamp(tip, .001, .999);
-    stops[1].setAttribute("offset", edge);
-    const colors = [shape.inkFrom, 1, shape.inkTo];
-    for (let i=0; i<3; i++) stops[i].setAttribute("stop-color", ink(colors[i]));
-    liquid.setAttribute("d", contour(a, b, shape));
-  } else {
-    liquid.removeAttribute("d");
+    stops[1].setAttribute("offset", shape.linked ? .5 : clamp(tip, .001, .999));
+    [shape.inkFrom, 1, shape.inkTo].forEach((value, i) => stops[i].setAttribute("stop-color", ink(value)));
+    $("original").setAttribute("d", original.contour(source, target, shape));
+  } else if (moving) {
+    const band = .12 + .76 * smooth(phase);
+    const intensity = shape.mode === "E" ? 42 : 77;
+    stops[0].setAttribute("stop-color", ink(shape.inkFrom));
+    attrs(stops[1], {offset: band, "stop-color": `rgb(49 ${104+intensity*glow} 255)`});
+    stops[2].setAttribute("stop-color", ink(shape.inkTo));
+    // Only the two moving surfaces participate in the alpha blend. Keep
+    // lettering, static pills and the track outside the filtered layer.
+    const {body = "", other = "", ribbon = "", width = 0, offset = 0, glint = 0} = contour(source, target, shape);
+    drawPill($("base"), source);
+    drawPill($("destination"), target);
+    // At short viewport heights the gap is much smaller than the labels.
+    // Keep the thread and the free drop above the opacity cutoff.
+    const gap = step - (source.h + target.h) / 2;
+    $("blur").setAttribute("stdDeviation", Math.max(.45, Math.min(3.6, step * .045, gap * .074)));
+    liquid.setAttribute("d", body);
+    $("counter").setAttribute("d", other);
+    attrs($("ribbon"), {d: ribbon, "stroke-width": width, "stroke-dashoffset": offset});
+    if (glint) attrs($("glint"), {d: body, opacity: glint * .5});
   }
+  updateControls();
   $("thumb").setAttribute("transform", `translate(${width-23} ${top + position*step})`);
   if (preview.getAttribute("aria-valuenow") !== String(current+1)) {
     attrs(preview, {"aria-valuenow": current+1, "aria-valuetext": sections[current][0]});
   }
 }
 
-// A new section stays at rest as the pointer catches up with its center.
-// Only motion back towards the old one should start a reverse stretch.
-let origin = current;
-function move(next, now, animate) {
-  position = clamp(next, 0, last);
-  const target = Math.round(position);
-  if (!animate) {
-    origin = current = target;
-    transfer = null;
-  } else if (target !== current) {
-    const from = current;
-    current = target;
-    origin = position;
-    transfer = Math.abs(from-current) === 1
-      ? {from, to: current, shape: release(0), start: now, duration: releaseMs * speed()}
-      : null;
-  } else {
-    if ((origin-current) * (position-current) <= 0) origin = current;
-    else if (Math.abs(position-current) < Math.abs(origin-current)) origin = position;
-    const dir = Math.sign(position-origin);
-    const distance = Math.abs(position-origin);
-    if (dir && distance > .001) {
-      const t = clamp(distance / Math.max(.001, Math.abs(current + dir*.5 - origin)));
-      transfer = {from: current, to: current+dir, shape: approach(mode(), t)};
-    } else if (transfer?.start === undefined) {
-      transfer = null;
-    }
+// In the original recording the thumb takes 720 ms and the release runs
+// for 165 ms from the midpoint. Invert smoothstep to recover its clock from
+// distance. Both sets are now seekable at any point in either direction.
+function originalPose(variant, p) {
+  if (p < .5) return original.approach(variant, p * 2);
+  const elapsed = Math.sin(Math.asin(2 * p - 1) / 3) * 720;
+  return original.release(clamp(elapsed / original.releaseMs));
+}
+
+function updateControls() {
+  const index = Math.round(progress * steps);
+  scrub.value = index;
+  scrub.style.setProperty("--filled", (index / steps * 100) + "%");
+  scrub.setAttribute("aria-valuetext", `Step ${index} of ${steps}`);
+  $("frame").textContent = `${index} / ${steps}`;
+  const prev = $("prev"), next = $("next");
+  if ((progress <= 0 && document.activeElement === prev) ||
+      (progress >= 1 && document.activeElement === next)) scrub.focus({preventScroll: true});
+  prev.disabled = progress <= 0;
+  next.disabled = progress >= 1;
+  $("playLabel").textContent = play ? "Pause" : progress >= 1 ? "Replay" : "Play";
+  $("playIcon").setAttribute("d", play ? "M5 4h5v16H5ZM14 4h5v16h-5Z" : "M6 3.8 20 12 6 20.2Z");
+}
+
+// Retain the same pair when reversing inside an interval. The midpoint
+// changes the announced section only. It never schedules a second animation.
+function move(value) {
+  const next = clamp(value, 0, last);
+  if (next < Math.min(from, to) || next > Math.max(from, to)) {
+    const dir = Math.sign(next - position);
+    to = dir > 0 ? Math.ceil(next) : Math.floor(next);
+    from = to - dir;
   }
+  position = next;
+  current = Math.round(position);
+  progress = Math.abs(position - from);
+}
+
+function seek(t) {
+  play = paused = null;
+  move(mix(from, to, clamp(t)));
+  render();
+}
+
+function stepFrame(direction) {
+  seek((Math.round(progress * steps) + direction) / steps);
 }
 
 function schedule() {
@@ -151,53 +208,101 @@ function schedule() {
 function tick(now) {
   frame = 0;
   if (play) {
-    const t = clamp((now - play.start) / play.duration);
-    const next = mix(play.from, play.to, smooth(t));
-    if (play.settle) pull = play.pull * (1 - smooth(t));
-    if (play.settle && transfer?.start !== undefined) position = next;
-    else move(next, now, true);
-    if (t >= 1) {
-      if (play.settle) origin = current;
-      play = null;
-    }
-  }
-  if (transfer?.start !== undefined) {
-    const t = clamp((now - transfer.start) / transfer.duration);
-    if (t < 1) transfer.shape = release(t);
-    else transfer = null;
+    const elapsed = Math.max(0, now - play.time);
+    play.time = now;
+    play.clock = Math.min(1, play.clock + elapsed / (speed() * play.duration));
+    move(mix(play.from, play.to, smooth(play.clock)));
+    if (play.clock >= 1) play = null;
   }
   render();
-  if (play || transfer?.start !== undefined) schedule();
+  if (play) schedule();
 }
 
-function go(to, replay = false) {
+function go(target, keyboard = false) {
   if (pointer) return;
-  to = clamp(to, 0, last);
+  target = clamp(target, 0, last);
+  play = paused = null;
   pull = 0;
-  if (replay) move(2, 0, false);
-  if (reduced.matches && !replay) {
-    move(to, 0, false);
-    play = null;
+  if (reduced.matches || target === position) {
+    move(target);
   } else {
-    play = {from: position, to, start: performance.now(),
-      duration: (replay ? 720 : 400 * Math.max(1, Math.abs(to-position))) * speed()};
+    // A new tap or keypress launches from the settled section. Dragging
+    // and scrubbing, in contrast, must retrace the same shape exactly.
+    if (Number.isInteger(position)) {
+      from = position;
+      to = from + Math.sign(target - from);
+      progress = 0;
+    }
+    play = {from: position, to: target, keyboard, clock: 0, time: performance.now(),
+      duration: 400 * Math.max(.45, Math.abs(target-position))};
+  }
+  render();
+  if (play) schedule();
+}
+
+function pause() {
+  if (play) {
+    paused = play;
+    play = null;
+    render();
+  }
+}
+
+function playPause() {
+  if (pointer) return;
+  if (play) return pause();
+  if (paused) {
+    play = paused;
+    paused = null;
+    play.time = performance.now();
+  } else {
+    if (progress === 1) move(from);
+    // Resume at the exact phase last set by the finger or step buttons.
+    const clock = .5 + Math.sin(Math.asin(2 * progress - 1) / 3);
+    play = {from, to, clock, time: performance.now(), duration: 720};
   }
   render();
   schedule();
 }
 
-function replay() { go(1, true); }
-$("replay").addEventListener("click", replay);
-document.querySelector("fieldset").addEventListener("change", () => {
-  if (!reduced.matches) replay();
-});
+$("replay").addEventListener("click", playPause);
+scrub.addEventListener("pointerdown", pause);
+scrub.addEventListener("input", () => seek(Number(scrub.value) / steps));
+$("prev").addEventListener("click", () => stepFrame(-1));
+$("next").addEventListener("click", () => stepFrame(1));
+
+function compare() {
+  // Changing the design keeps the exact pose, including both endpoints.
+  play = paused = null;
+  render();
+}
+
+function edition(useOriginal) {
+  if (classic === useOriginal) return;
+  classic = useOriginal;
+  $("old").setAttribute("aria-pressed", String(classic));
+  $("new").setAttribute("aria-pressed", String(!classic));
+  if (classic && !originalModes.includes(mode())) document.querySelector("input[value=C]").checked = true;
+  for (const input of document.querySelectorAll("input[name=motion]")) {
+    input.disabled = classic && !originalModes.includes(input.value);
+    input.closest("label").hidden = input.disabled;
+  }
+  compare();
+}
+const originalModes = ["A", "B", "C", "D"];
+$("old").addEventListener("click", () => edition(true));
+$("new").addEventListener("click", () => edition(false));
+document.querySelector("fieldset").addEventListener("change", compare);
+
 preview.addEventListener("keydown", event => {
   const pending = play?.keyboard ? play.to : current;
   const targets = {ArrowUp: pending-1, ArrowDown: pending+1, Home: 0, End: last};
-  if (!Object.hasOwn(targets, event.key)) return;
+  if (Object.hasOwn(targets, event.key)) go(targets[event.key], true);
+  else if (event.key === "ArrowLeft") stepFrame(-1);
+  else if (event.key === "ArrowRight") stepFrame(1);
+  else if (event.key === " ") playPause();
+  else return;
   event.preventDefault();
-  go(targets[event.key]);
-  if (play) play.keyboard = true;
 });
 
 function at(event) {
@@ -206,29 +311,29 @@ function at(event) {
 preview.addEventListener("pointerdown", event => {
   if (pointer || event.button !== 0 || !event.isPrimary) return;
   preview.setPointerCapture(event.pointerId);
-  play = null;
-  pointer = {id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false};
+  pointer = {id: event.pointerId, x: event.clientX, y: event.clientY,
+    start: position, pull, dragging: false, paused: Boolean(play)};
+  pause();
 });
 
 preview.addEventListener("pointermove", event => {
   if (pointer?.id !== event.pointerId) return;
-  if (!pointer.dragging && Math.abs(event.clientY - pointer.y) < 3) return;
+  const dy = event.clientY - pointer.y;
+  if (!pointer.dragging && Math.abs(dy) < .5) return;
   pointer.dragging = true;
-  pull = reduced.matches ? 0 : clamp(pointer.x-event.clientX, 0, width * .18);
-  move(at(event), performance.now(), !reduced.matches);
+  paused = null;
+  pull = reduced.matches ? 0 : clamp(pointer.pull + pointer.x-event.clientX, 0, width * .18);
+  // This is direct manipulation even when automatic motion is reduced.
+  move(pointer.start + dy/step);
   schedule();
 });
 
 function finish(event) {
   if (pointer?.id !== event.pointerId) return;
-  const tap = !pointer.dragging && event.type === "pointerup";
+  const tap = !pointer.dragging && !pointer.paused && event.type === "pointerup";
   pointer = null;
-  if (tap) return go(Math.round(at(event)));
-  if (reduced.matches) {
-    pull = 0;
-    move(current, 0, false);
-  } else play = {from: position, to: current, start: performance.now(), duration: 145 * speed(), settle: true, pull};
-  schedule();
+  if (tap && Math.abs(at(event) - position) > .25) go(Math.round(at(event)));
+  else schedule();
 }
 for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) preview.addEventListener(name, finish);
 

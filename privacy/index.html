@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy · Plektra · PKB.rocks</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        max-width: 46rem;
+        margin: 3.5rem auto;
+        padding: 0 1.25rem 4rem;
+        background: #0a0f14;
+        color: #edf8fa;
+      }
+      h1, h2 { line-height: 1.25; color: #ffffff; }
+      h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+      h2 { font-size: 1.2rem; margin-top: 2rem; }
+      .meta { color: #9ab3bc; margin-top: 0; font-size: 0.95rem; }
+      a { color: #72e6ec; }
+      ul { padding-left: 1.25rem; }
+      li { margin: 0.4rem 0; }
+      code {
+        background: #131d25;
+        padding: 0.12rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.92em;
+      }
+      footer {
+        margin-top: 3rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #1e2d38;
+        color: #9ab3bc;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="/">← PKB.rocks</a></p>
+    <h1>Plektra Privacy Policy</h1>
+    <p class="meta">Applies to Plektra Stable (<code>rocks.pkb.plektra</code>, <code>rocks.pkb.plektra.unsovereign</code>) and Plektra Nightly (<code>rocks.pkb.plektra.nightly</code>, <code>rocks.pkb.plektra.unsovereign.nightly</code>) · Last updated: December 13, 2026</p>
+
+    <h2>Summary</h2>
+    <p>Plektra is a free, open-source (GPLv3) Android keyboard for phones with physical keyboards. By default, everything you type stays on your device. Plektra contains no advertising, no analytics SDKs, and no third-party tracking.</p>
+
+    <h2>1. Local Text Input &amp; Dictionaries</h2>
+    <ul>
+      <li>Text input, auto-correction, next-word predictions, personal dictionary learning, clipboard history, and snippets are processed and stored locally on your device.</li>
+      <li>Plektra does not transmit what you type to PKB.rocks or any third party unless you explicitly enable one of the optional features below.</li>
+    </ul>
+
+    <h2>2. Optional Downloads (Language Models &amp; Dictionaries)</h2>
+    <ul>
+      <li>Downloading additional dictionaries or offline language models is optional and only happens when you trigger a download in Settings.</li>
+      <li>Model and dictionary files are fetched from GitHub Releases (<code>github.com/pkb-rocks/plektra-dict</code>). Once downloaded, predictions run completely offline on your device.</li>
+    </ul>
+
+    <h2>3. Optional Accessibility Service (Hardware Key Filtering)</h2>
+    <ul>
+      <li>Plektra includes an optional Android Accessibility Service to intercept special hardware keys before Android or other apps handle them (and, on supported Clicks devices, to trigger the camera shutter).</li>
+      <li>This service is disabled by default and requires both your explicit in-app consent and manual activation in Android Accessibility settings.</li>
+      <li>Key events processed by the service stay strictly in local device memory and are never logged, stored, or transmitted over the network.</li>
+    </ul>
+
+    <h2>4. Optional Cloud Dictation (BYOK)</h2>
+    <ul>
+      <li>If you voluntarily configure your own API key for cloud speech-to-text (OpenAI or OpenRouter), audio recordings you trigger for dictation are sent directly from your device to the provider you chose under that provider's privacy policy.</li>
+      <li>PKB.rocks does not receive your audio or API keys.</li>
+    </ul>
+
+    <h2>5. Optional Typing Practice Session Sharing (Nightly)</h2>
+    <ul>
+      <li>In direct Nightly builds, you can optionally choose to share saved typing-practice sessions to help improve key detection and correction.</li>
+      <li>Sharing is strictly opt-in and requires your explicit consent. Shared sessions contain only practice texts, key/touch timings, and technical device/layout metadata (never personal snippets, dictionary words, or text typed outside practice).</li>
+      <li>Each session is end-to-end encrypted on your device before upload to <code>plektra.pkb.rocks</code>. The server stores encrypted payloads only, does not retain IP addresses, and is open source (AGPL) at <a href="https://github.com/pkb-rocks/plektra-datadrop">github.com/pkb-rocks/plektra-datadrop</a>.</li>
+    </ul>
+
+    <h2>6. Diagnostics &amp; Backups</h2>
+    <ul>
+      <li>Diagnostic event recordings and settings backups are created only when you explicitly request them and stay on your device until you choose to export or share them.</li>
+    </ul>
+
+    <h2>7. Open Source &amp; Contact</h2>
+    <ul>
+      <li><strong>License:</strong> GNU General Public License v3.0 (GPLv3)</li>
+      <li><strong>Source code:</strong> <a href="https://github.com/pkb-rocks/plektra">https://github.com/pkb-rocks/plektra</a></li>
+      <li><strong>Issue tracker:</strong> <a href="https://github.com/pkb-rocks/plektra/issues">https://github.com/pkb-rocks/plektra/issues</a></li>
+      <li><strong>Contact:</strong> <a href="mailto:playstore@pkb.rocks">playstore@pkb.rocks</a></li>
+    </ul>
+
+    <footer>
+      <a href="/">PKB.rocks</a> · <a href="https://github.com/pkb-rocks/plektra">GitHub</a> · <a href="/donate/">Support Plektra</a>
+    </footer>
+  </body>
+</html>

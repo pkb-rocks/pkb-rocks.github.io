@@ -42,12 +42,13 @@
     <p class="meta">Applies to Plektra Stable (<code>rocks.pkb.plektra</code>, <code>rocks.pkb.plektra.unsovereign</code>) and Plektra Nightly (<code>rocks.pkb.plektra.nightly</code>, <code>rocks.pkb.plektra.unsovereign.nightly</code>) · Last updated: December 13, 2026</p>
 
     <h2>Summary</h2>
-    <p>Plektra is a free, open-source (GPLv3) Android keyboard for phones with physical keyboards. By default, everything you type stays on your device. Plektra contains no advertising, no analytics SDKs, and no third-party tracking.</p>
+    <p>Plektra is a free, open-source (GPLv3) Android keyboard for phones with physical keyboards. Everything you type stays strictly on your device. Plektra never transmits your everyday typing, and contains no advertising, no analytics SDKs, and no third-party tracking.</p>
 
     <h2>1. Local Text Input &amp; Dictionaries</h2>
     <ul>
-      <li>Text input, auto-correction, next-word predictions, personal dictionary learning, clipboard history, and snippets are processed and stored locally on your device.</li>
-      <li>Plektra does not transmit what you type to PKB.rocks or any third party unless you explicitly enable one of the optional features below.</li>
+      <li>Text input, auto-correction, next-word predictions, personal dictionary learning, clipboard history, and snippets are processed and stored strictly locally on your device.</li>
+      <li>Plektra never transmits what you type in other apps to PKB.rocks or any third party.</li>
+      <li>The only typing-related data that can ever leave your device are Monkeytype-style typing-practice benchmarks you explicitly choose to share (see Section 5) and diagnostic logs you manually record inside Plektra's own test field and actively export or share yourself (see Section 6).</li>
     </ul>
 
     <h2>2. Optional Downloads (Language Models &amp; Dictionaries)</h2>
@@ -78,7 +79,8 @@
 
     <h2>6. Diagnostics &amp; Backups</h2>
     <ul>
-      <li>Diagnostic event recordings and settings backups are created only when you explicitly request them and stay on your device until you choose to export or share them.</li>
+      <li>Diagnostic event logs are only recorded when you manually start a recording inside Plektra's dedicated test field. They stay on your device unless you actively choose to export or share them.</li>
+      <li>Settings backups are created only on your explicit request and remain local on your device.</li>
     </ul>
 
     <h2>7. Open Source &amp; Contact</h2>

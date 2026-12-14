@@ -45,3 +45,25 @@ The product page uses its mobile contents strip and desktop side navigation.
 Open Collective is linked prominently in the header. Screenshot versions in
 `index.html` refresh when assets are rebuilt, so browsers request the updated
 images. The Plektra README uses visual-only exports with its own headings.
+
+## Android keyboard comparison
+
+The static [Keyboard Atlas](https://pkb.rocks/keyboards/) lives in
+`keyboards/`. The comparison is maintained by Plektra. It covers documented
+features and does not measure typing accuracy, speed or market share.
+
+- Update `keyboards/keyboards.json` with the exact app variant, source links
+  and separate English and German descriptions. Each entry has a stable ID.
+  Keep a dated snapshot in Git. For F-Droid, use the highest APK version code
+  in the main index and check that build's permissions and anti-features.
+- Use the feature codes in `keyboards/atlas.mjs`. Put supported criteria in
+  `y`, explicit exclusions in `n` and confirmed unscored filters in `extra`.
+  Leave anything unverified out of all three. A missing INTERNET permission
+  alone does not establish that a delegated service stays offline.
+- The six categories have three scored criteria each. Rank the whole snapshot
+  before filtering. The score is a lower bound on documented feature coverage.
+  Equal rounded scores share a place. Never convert missing data into a claim
+  that an app lacks a feature.
+- Run `node --test tools/test-keyboards.mjs`, check both locales, narrow and
+  wide layouts, light and dark themes, selection, weights and CSV export.
+  Update the snapshot date, counts and tests when the cohort changes.

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Android Keyboard Atlas on pkb.rocks: documented feature comparison of 68 Android keyboards across 18 scored criteria and 6 unscored extra features.">
+  <link rel="canonical" href="https://pkb.rocks/keyboards/">
+  <title>Android Keyboard Atlas · pkb.rocks</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233546b8'/%3E%3Crect x='5' y='8' width='22' height='16' rx='3' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M9 13h2m3 0h2m3 0h4M9 17h2m3 0h4m3 0h2M11 20h10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./atlas.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skipLink">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-cluster">
+        <a class="home-link" href="/" id="homeLink">
+          <img class="plektra-mark" id="plektraLogo" src="/plektra/assets/logo-stable.svg" alt="" width="22" height="22">
+          <span class="home-wordmark">pkb.rocks</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="atlas-mark">
+          <svg class="atlas-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <path d="M6 10h2m3 0h2m3 0h2M6 13h2m3 0h2m3 0h2M8 16h8" stroke-linecap="round"/>
+          </svg>
+          <span class="atlas-title" id="brandTitle">Keyboard Atlas</span>
+        </span>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Views">
+        <button type="button" class="nav-tab" data-tab="ranking" aria-pressed="true" id="tabRanking">Ranking</button>
+        <button type="button" class="nav-tab" data-tab="compare" aria-pressed="false" id="tabCompare">
+          <span id="tabCompareLabel">Compare</span>
+          <span class="tab-badge" id="tabCompareCount">3/4</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="method" aria-pressed="false" id="tabMethod">Methodology</button>
+      </nav>
+
+      <div class="header-tools">
+        <div class="lang-switch" role="group" id="langGroup" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <label class="sr-only" for="themeSelect" id="themeLabel">Theme</label>
+        <select id="themeSelect" class="theme-select" aria-label="Theme">
+          <option value="auto" id="optThemeAuto">System</option>
+          <option value="light" id="optThemeLight">Light</option>
+          <option value="dark" id="optThemeDark">Dark</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="pageHeading">
+      <div class="hero-copy">
+        <div class="hero-kicker" id="heroKicker">Android · Plektra Project · Updated 2026-12-14</div>
+        <h1 id="pageHeading">Android Keyboard Atlas</h1>
+        <p class="hero-sub" id="pageSubtitle">Documented feature breadth across 68 Android keyboards, 18 scored criteria, and 6 unscored extra features.</p>
+      </div>
+      <div class="hero-actions" id="heroActions">
+        <button type="button" class="btn" id="weightToggle" aria-expanded="false" aria-controls="weightsPanel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+            <circle cx="9" cy="7" r="2.2" fill="currentColor"/>
+            <circle cx="15" cy="12" r="2.2" fill="currentColor"/>
+            <circle cx="11" cy="17" r="2.2" fill="currentColor"/>
+          </svg>
+          <span id="weightToggleLabel">Weights</span>
+          <span class="pill-mini" id="weightPresetBadge">Balanced</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="exportCsvBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="exportCsvLabel">Export CSV</span>
+        </button>
+      </div>
+    </section>
+
+    <aside class="notice-banner" id="disclosureBanner" aria-label="Editorial disclosure">
+      <div class="notice-icon" aria-hidden="true">i</div>
+      <p class="notice-text" id="disclosureText"></p>
+      <button type="button" class="btn-link" data-tab="method" id="disclosureLink">Scope &amp; methodology</button>
+    </aside>
+
+    <section class="panel weights-panel" id="weightsPanel" hidden aria-labelledby="weightsHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="weightsHeading">Category weights</h2>
+          <p class="muted small" id="weightsHint"></p>
+        </div>
+        <button type="button" class="btn btn-sm" id="equalWeightsBtn">Equal weights</button>
+      </div>
+      <div class="preset-row" id="presetButtons" role="group" aria-label="Weight presets"></div>
+      <div class="sliders-grid" id="slidersGrid"></div>
+    </section>
+
+    <div id="statusBox" class="panel pad status-box" role="status" aria-live="polite">
+      Loading keyboard dataset...
+    </div>
+
+    <section id="view-ranking" class="view-section" hidden>
+      <div class="toolbar panel pad-sm" aria-label="Search and filters">
+        <div class="toolbar-row">
+          <label class="search-field">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.8-3.8" stroke-linecap="round"/>
+            </svg>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Search keyboard, note, licence...">
+            <button type="button" class="clear-input" id="clearSearchBtn" hidden aria-label="Clear search">×</button>
+          </label>
+
+          <div class="filter-group">
+            <span class="filter-label" id="coreFilterLabel">Key criteria</span>
+            <div class="chip-set" id="coreFilterChips" role="group"></div>
+          </div>
+        </div>
+
+        <div class="toolbar-row filter-chips-row">
+          <div class="select-group">
+            <label class="sr-only" for="presetSelect" id="presetSelectLabel">Weight preset</label>
+            <select id="presetSelect" class="ctrl-select"></select>
+
+            <label class="sr-only" for="kindSelect" id="kindSelectLabel">Source kind</label>
+            <select id="kindSelect" class="ctrl-select"></select>
+
+            <label class="sr-only" for="typeSelect" id="typeSelectLabel">Keyboard type</label>
+            <select id="typeSelect" class="ctrl-select"></select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label" id="extraFilterLabel">Extra features (unscored)</span>
+            <div class="chip-set" id="extraFilterChips" role="group"></div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn" hidden>Reset filters</button>
+        </div>
+      </div>
+
+      <div class="ranking-layout">
+        <section class="panel ranking-card" aria-labelledby="listCountHeading">
+          <div class="panel-head ranking-head">
+            <div>
+              <h2 id="listCountHeading">68 keyboards</h2>
+              <p class="muted small" id="rankScopeNote"></p>
+            </div>
+            <div class="rank-legend small muted" id="rankLegend"></div>
+          </div>
+
+          <div class="list-header" aria-hidden="true">
+            <span id="colRank">Rank</span>
+            <span id="colKeyboard">Keyboard</span>
+            <span id="colCoverage">Documented &amp; Score</span>
+            <span class="num-col" id="colScore">/ 100</span>
+            <span class="cmp-col" id="colCompare">Cmp</span>
+          </div>
+
+          <div id="rankingRows" class="ranking-rows"></div>
+
+          <div class="panel-foot pagination-bar">
+            <span class="small muted" id="pageRangeText"></span>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-sm" id="prevPageBtn">←</button>
+              <span class="small mono" id="pageNumText"></span>
+              <button type="button" class="btn btn-sm" id="nextPageBtn">→</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel pad radar-aside" aria-labelledby="radarAsideHeading">
+          <div class="panel-head compact-head">
+            <h2 id="radarAsideHeading">Feature profile</h2>
+            <span class="count-pill" id="selectedCountBadge">3 / 4</span>
+          </div>
+          <div class="series-legend" id="asideLegend"></div>
+          <div class="radar-wrap" id="asideRadar"></div>
+          <div class="evidence-box" id="asideEvidence"></div>
+          <p class="muted small aside-note" id="asideNote"></p>
+          <button type="button" class="btn btn-primary btn-wide" data-tab="compare" id="openCompareBtn">Open side-by-side comparison →</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-compare" class="view-section" hidden></section>
+
+    <article id="view-method" class="view-section method-article" hidden></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-meta">
+        <div class="footer-links">
+          <a href="/" id="footerHomeLink">pkb.rocks</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://pzauner.de/Notes/.hidden/Impressum.pdf" target="_blank" rel="noopener noreferrer" id="footerLegalLink">Legal Notice (Impressum) ↗</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <span class="mono small" id="footerUpdated">Updated 2026-12-14</span>
+        </div>
+        <p class="small muted" id="footerScope"></p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-sm" id="resetDefaultsBtn">Reset defaults</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="wrap noscript-box">
+      <p><strong>JavaScript is required</strong> to load and filter the Android Keyboard Atlas dataset (<code>keyboards.json</code>).</p>
+      <p><strong>JavaScript ist erforderlich</strong>, um den Datenbestand des Android-Tastenatlas (<code>keyboards.json</code>) zu laden und zu filtern.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

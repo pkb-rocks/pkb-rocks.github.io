@@ -1,0 +1,1311 @@
+[
+  {
+    "name": "Plektra",
+    "y": "msugvhxkprlatcob",
+    "n": "wn",
+    "note": "Physische QWERTY-Tasten, SYM-Ebenen, lokale Sprachmodelle und Profile. Die eingereichte Version hat keine Wortgesten. Zwei Anti-Features sind deklariert.",
+    "links": {
+      "Funktionen": "https://github.com/pkb-rocks/plektra/blob/5778d6b8279e37ed14d970953dd88b88c3a58bf4/docs/features.md",
+      "Mehrsprachigkeit": "https://github.com/pkb-rocks/plektra/blob/5778d6b8279e37ed14d970953dd88b88c3a58bf4/app/src/main/assets/common/model_catalog.json",
+      "Datenschutz": "https://github.com/pkb-rocks/plektra/blob/5778d6b8279e37ed14d970953dd88b88c3a58bf4/docs/privacy.md",
+      "F-Droid-Einreichung": "https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62025",
+      "Buildprüfung": "https://gitlab.com/pzauner.de/fdroiddata/-/jobs/18930429660",
+      "Code": "https://github.com/pkb-rocks/plektra/",
+      "Settings": "https://github.com/pkb-rocks/plektra/blob/5778d6b8279e37ed14d970953dd88b88c3a58bf4/app/src/main/java/rocks/pkb/plektra/SettingLinks.kt"
+    },
+    "kind": "Kandidat",
+    "ver": "26.12",
+    "lic": "GPL-3.0-only",
+    "flags": "NonFreeAdd;NonFreeNet",
+    "size": 51393597,
+    "en": "Physical QWERTY remapping, SYM layers and optional local language models. The submitted build lacks word gliding and declares two anti-features.",
+    "id": "plektra",
+    "type": "general",
+    "extra": "eijq"
+  },
+  {
+    "name": "Gboard",
+    "y": "msugwvhxprlatc",
+    "n": "o",
+    "note": "Sprachübergreifende Vorschläge, Handschrift und Wortgesten. Die Hardwareleiste ist für Android-Tablets dokumentiert.",
+    "links": {
+      "Google Play": "https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin",
+      "Einstellungen": "https://support.google.com/gboard/answer/2842292",
+      "Wortvorschläge": "https://support.google.com/gboard/answer/7068415",
+      "Hardwareleiste": "https://9to5google.com/2024/01/10/gboard-physical-keyboard-toolbar/",
+      "Layout": "https://support.google.com/gboard/answer/6380730"
+    },
+    "kind": "Hersteller",
+    "ver": "Android",
+    "lic": "Proprietär",
+    "flags": "",
+    "size": 0,
+    "en": "Multilingual suggestions, handwriting and glide typing. The hardware toolbar is documented on Android tablets.",
+    "id": "gboard",
+    "type": "general",
+    "extra": "efi"
+  },
+  {
+    "name": "SwiftKey",
+    "y": "msugwvprlatc",
+    "n": "o",
+    "note": "Bis zu fünf Sprachen gleichzeitig auf Android. Personalisierte Vorhersagen und Flow-Wortgesten.",
+    "links": {
+      "Google Play": "https://play.google.com/store/apps/details?id=com.touchtype.swiftkey",
+      "Sprachwechsel": "https://support.microsoft.com/en-us/swiftkey-keyboard/how-to-use-microsoft-swiftkey-keyboard-with-more-than-one-language",
+      "Einrichtung": "https://support.microsoft.com/en-us/swiftkey-keyboard/how-to-set-up-microsoft-swiftkey-keyboard",
+      "Werkzeugleiste": "https://support.microsoft.com/en-us/swiftkey-keyboard/how-do-i-access-toolbar-in-microsoft-swiftkey-keyboard"
+    },
+    "kind": "Hersteller",
+    "ver": "Android",
+    "lic": "Proprietär",
+    "flags": "",
+    "size": 0,
+    "en": "Up to five simultaneous languages on Android, personalised predictions and Flow typing.",
+    "id": "swiftkey",
+    "type": "general",
+    "extra": "ef"
+  },
+  {
+    "name": "Samsung Keyboard",
+    "y": "mugwvprlatc",
+    "n": "o",
+    "note": "Geteilte Tastatur auf breiten Displays und Schreibassistenz. Verfügbarkeit hängt von One UI und dem Gerät ab.",
+    "links": {
+      "Tastatureinstellungen": "https://www.samsung.com/us/support/answer/ANS10001592/",
+      "Vorhersage": "https://www.samsung.com/us/support/answer/ANS10013525/",
+      "Tablet": "https://www.samsung.com/us/support/answer/ANS10002016/",
+      "Tipphilfen": "https://www.samsung.com/ae/support/mobile-devices/boost-your-typing-efficiency-with-samsung-keyboard/"
+    },
+    "kind": "Hersteller",
+    "ver": "One UI",
+    "lic": "Proprietär",
+    "flags": "",
+    "size": 0,
+    "en": "Split layouts on wide screens and writing assistance. Feature availability varies by device and One UI version.",
+    "id": "samsung-keyboard",
+    "type": "general",
+    "extra": "ef"
+  },
+  {
+    "name": "HeliBoard",
+    "y": "omsugwhxprlatcbn",
+    "n": "",
+    "note": "Experimentelle Hardwareleiste. Wortgesten erfordern eine separat bezogene proprietäre Bibliothek.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/helium314.keyboard/",
+      "Code": "https://github.com/HeliBorg/HeliBoard",
+      "Hardware": "https://github.com/HeliBorg/HeliBoard/releases/tag/v4.2-beta1",
+      "Leiste": "https://github.com/HeliBorg/HeliBoard/releases/tag/v4.0-alpha1",
+      "Korrektur": "https://github.com/HeliBorg/HeliBoard/wiki/6.-Text-Correction"
+    },
+    "kind": "F-Droid",
+    "ver": "4.2",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 22431797,
+    "en": "Experimental physical keyboard support with a toolbar. Glide typing requires a separate proprietary library.",
+    "id": "heliboard",
+    "type": "general",
+    "extra": "ef"
+  },
+  {
+    "name": "FlorisBoard",
+    "y": "omugatcn",
+    "n": "",
+    "note": "Design-Editor, anpassbare Wischaktionen und Zwischenablage.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/dev.patrickgold.florisboard/",
+      "Code": "https://github.com/florisboard/florisboard"
+    },
+    "kind": "F-Droid",
+    "ver": "0.5.2",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 14143390,
+    "en": "Theme editor, custom swipe actions and a clipboard.",
+    "id": "florisboard",
+    "type": "general",
+    "extra": "ef"
+  },
+  {
+    "name": "AnySoftKeyboard",
+    "y": "omugvplatcn",
+    "n": "",
+    "note": "Sprachpakete, lernende Vorschläge und Kürzel für eigene Texte.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.menny.android.anysoftkeyboard/",
+      "Code": "https://github.com/AnySoftKeyboard/AnySoftKeyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "1.13.8175",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 24880061,
+    "en": "Language packs, learned suggestions and shortcuts for reusable phrases.",
+    "id": "anysoftkeyboard",
+    "type": "general",
+    "extra": "q"
+  },
+  {
+    "name": "CleverKeys",
+    "y": "omgwpatcbn",
+    "n": "",
+    "note": "Wortgesten und bis zu acht Richtungen pro Taste, auch für Terminalaktionen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/tribixbite.cleverkeys/",
+      "Code": "https://github.com/tribixbite/CleverKeys"
+    },
+    "kind": "F-Droid",
+    "ver": "1.5.0",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 62206581,
+    "en": "Whole-word gestures and eight directional actions per key, including terminal controls.",
+    "id": "cleverkeys",
+    "type": "general",
+    "extra": "j"
+  },
+  {
+    "name": "LeanType",
+    "y": "omsgwvhxpratcb",
+    "n": "n",
+    "note": "Kandidatenwahl und Korrektur an externen USB- und Bluetooth-Tastaturen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.leanbitlab.leantype/",
+      "Code": "https://github.com/LeanBitLab/LeanType"
+    },
+    "kind": "F-Droid",
+    "ver": "4.4.2",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 13793810,
+    "en": "Candidate selection and autocorrection on external USB and Bluetooth keyboards.",
+    "id": "leantype",
+    "type": "general",
+    "extra": "fd"
+  },
+  {
+    "name": "Urik",
+    "y": "omsgwhprlatcbn",
+    "n": "",
+    "note": "Erkennt Hardwaretastaturen. Wörterbücher lassen sich für gemischte Eingabe verbinden.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.urik.keyboard/",
+      "Code": "https://github.com/urikdev/Urik"
+    },
+    "kind": "F-Droid",
+    "ver": "0.23.1-beta",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 26640866,
+    "en": "Detects hardware keyboards and merges dictionaries for multilingual input.",
+    "id": "urik",
+    "type": "general",
+    "extra": "efq"
+  },
+  {
+    "name": "Unexpected Keyboard",
+    "y": "ogmuhpatc",
+    "n": "n",
+    "note": "Zeichen und Steuerbefehle liegen in den Ecken der Tasten.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/juloo.keyboard2/",
+      "Code": "https://github.com/Julow/Unexpected-Keyboard",
+      "XML": "https://github.com/Julow/Unexpected-Keyboard/blob/2.2.1/res/xml/settings.xml",
+      "Layouts": "https://github.com/Julow/Unexpected-Keyboard/tree/2.2.1/srcs/layouts"
+    },
+    "kind": "F-Droid",
+    "ver": "2.2.1",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 852628,
+    "en": "Swipe towards the corners of a key to enter characters and commands.",
+    "id": "unexpected-keyboard",
+    "type": "special",
+    "extra": "jf"
+  },
+  {
+    "name": "Simple Keyboard",
+    "y": "ogtn",
+    "n": "wp",
+    "note": "Wischen zum Löschen und zur Cursorsteuerung. Bewusst ohne Wortvorschläge.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/rkr.simplekeyboard.inputmethod/",
+      "Code": "https://github.com/rkkr/simple-keyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "6.9",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 666818,
+    "en": "Swipe to delete or move the cursor. Word suggestions are deliberately omitted.",
+    "id": "simple-keyboard",
+    "type": "general",
+    "extra": ""
+  },
+  {
+    "name": "Fossify Keyboard",
+    "y": "omatcn",
+    "n": "",
+    "note": "Mehrere Layouts und eine anpassbare Zwischenablage.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.fossify.keyboard/",
+      "Code": "https://github.com/FossifyOrg/Keyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "1.9.1",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 17098779,
+    "en": "Multiple layouts and a customisable clipboard.",
+    "id": "fossify-keyboard",
+    "type": "general",
+    "extra": ""
+  },
+  {
+    "name": "Thumb-Key",
+    "y": "oganmutc",
+    "n": "p",
+    "note": "Ein 3×3-Raster mit Richtungsbewegungen für seltenere Buchstaben.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.dessalines.thumbkey/",
+      "Code": "https://github.com/dessalines/thumb-key"
+    },
+    "kind": "F-Droid",
+    "ver": "6.1.0",
+    "lic": "AGPL-3.0-only",
+    "flags": "",
+    "size": 9858686,
+    "en": "A three-by-three grid with directional flicks for less common letters.",
+    "id": "thumb-key",
+    "type": "special",
+    "extra": "e"
+  },
+  {
+    "name": "8Vim",
+    "y": "ogcn",
+    "n": "",
+    "note": "Kreisförmige Eingabe mit Wischbewegungen und Zwischenablage.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/inc.flide.vi8/",
+      "Code": "https://github.com/8VIM/8VIM"
+    },
+    "kind": "F-Droid",
+    "ver": "0.17.5",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 6811819,
+    "en": "Circular input with directional gestures and clipboard actions.",
+    "id": "8vim",
+    "type": "special",
+    "extra": ""
+  },
+  {
+    "name": "FlickBoard",
+    "y": "ogn",
+    "n": "pr",
+    "note": "Richtungsgesten für die direkte Zeicheneingabe ohne Vorhersagen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/se.nullable.flickboard/",
+      "Code": "https://codeberg.org/natkr/flickboard"
+    },
+    "kind": "F-Droid",
+    "ver": "0.3.6",
+    "lic": "AGPL-3.0-or-later",
+    "flags": "",
+    "size": 12651248,
+    "en": "Direct character entry through flicks without automatic correction or prediction.",
+    "id": "flickboard",
+    "type": "special",
+    "extra": ""
+  },
+  {
+    "name": "KeliBoard",
+    "y": "omsuwplatcbn",
+    "n": "",
+    "note": "Mehrsprachiges Tippen mit separater Option für Wortgesten.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/io.github.gplaider.keliboard/",
+      "Code": "https://github.com/GPLaider/KeliBoard"
+    },
+    "kind": "F-Droid",
+    "ver": "4.0.4",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 22998107,
+    "en": "Multilingual typing with a separately provided library for word gliding.",
+    "id": "keliboard",
+    "type": "general",
+    "extra": "ef"
+  },
+  {
+    "name": "Kinetica",
+    "y": "omsugwvprltcbna",
+    "n": "",
+    "note": "Zwei Daumen können gleichzeitig Teilstücke desselben Wortes wischen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.kinetica.keyboard/",
+      "Code": "https://github.com/EZ-eta/kinetica"
+    },
+    "kind": "F-Droid",
+    "ver": "3.3.0",
+    "lic": "GPL-3.0-or-later",
+    "flags": "",
+    "size": 18502818,
+    "en": "Two thumbs can glide over different parts of a word at the same time.",
+    "id": "kinetica",
+    "type": "general",
+    "extra": "ef"
+  },
+  {
+    "name": "AdaptKey",
+    "y": "omgprlbn",
+    "n": "",
+    "note": "Persönliches Wörterbuch und lokal lernende Autokorrektur.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/de.froehlichmedia.adaptkey/",
+      "Code": "https://github.com/m-froehlich/adaptkey"
+    },
+    "kind": "F-Droid",
+    "ver": "1.4.24",
+    "lic": "GPL-3.0-or-later",
+    "flags": "",
+    "size": 37178204,
+    "en": "A personal dictionary and adaptive on-device correction.",
+    "id": "adaptkey",
+    "type": "general",
+    "extra": "eq"
+  },
+  {
+    "name": "WM Keyboard",
+    "y": "omuwvprlatcb",
+    "n": "n",
+    "note": "Transliteration und lokale Wortgesten. Sprachbibliotheken kommen teils von außerhalb F-Droids.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.wasimaster.wmkeyboard/",
+      "Code": "https://github.com/wasi-master/wmkeyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "0.6.8",
+    "lic": "MIT",
+    "flags": "",
+    "size": 135754421,
+    "en": "Transliteration and local gliding. Optional voice libraries come from outside F-Droid.",
+    "id": "wm-keyboard",
+    "type": "general",
+    "extra": "efi"
+  },
+  {
+    "name": "LocalType",
+    "y": "omgwvpltcn",
+    "n": "",
+    "note": "Lokales englisches Modell. Die experimentelle Wischeingabe ist anfangs ausgeschaltet.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/dev.localtype.keyboard.fdroid/",
+      "Code": "https://github.com/lukeslp/localtype-android"
+    },
+    "kind": "F-Droid",
+    "ver": "0.5.72",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 25468474,
+    "en": "Local English prediction model. Experimental glide typing starts disabled.",
+    "id": "localtype",
+    "type": "general",
+    "extra": "ef"
+  },
+  {
+    "name": "ClaviRom",
+    "y": "omsuwplatcbn",
+    "n": "",
+    "note": "Anpassung von HeliBoard für Schweizer Minderheitensprachen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/clavirom.keyboard/",
+      "Code": "https://github.com/mhuberch/clavirom"
+    },
+    "kind": "F-Droid",
+    "ver": "3.8.1",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 16603317,
+    "en": "HeliBoard adaptation for minority languages in Switzerland. Glide support is optional.",
+    "id": "clavirom",
+    "type": "general",
+    "extra": "ef"
+  },
+  {
+    "name": "kboard",
+    "y": "oc",
+    "n": "n",
+    "note": "Schnellzugriff auf wiederverwendbare Antworten und Befehle.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.adgad.kboard/",
+      "Code": "https://github.com/adgad/kboard"
+    },
+    "kind": "F-Droid",
+    "ver": "5.0.1",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 1304282,
+    "en": "Quick access to canned responses and commands.",
+    "id": "kboard",
+    "type": "special",
+    "extra": ""
+  },
+  {
+    "name": "Traditional T9",
+    "y": "omuvhxpc",
+    "n": "wn",
+    "note": "Wortvorhersage für physische Zifferntasten, Touchscreens und Fernbedienungen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/io.github.sspanak.tt9/",
+      "Code": "https://github.com/sspanak/tt9"
+    },
+    "kind": "F-Droid",
+    "ver": "63.0",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 2744126,
+    "en": "Word prediction on physical number pads, touchscreens and remote controls.",
+    "id": "traditional-t9",
+    "type": "special",
+    "extra": ""
+  },
+  {
+    "name": "Modern T9",
+    "y": "omgplcn",
+    "n": "",
+    "note": "T9 für Englisch und Spanisch mit lokal gelernten Wörtern.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/io.github.jcastell7.modernt9/",
+      "Code": "https://github.com/jcastell7/modern-t9"
+    },
+    "kind": "F-Droid",
+    "ver": "1.1.0",
+    "lic": "GPL-3.0-or-later",
+    "flags": "",
+    "size": 3786895,
+    "en": "English and Spanish T9 input with local word learning.",
+    "id": "modern-t9",
+    "type": "special",
+    "extra": "e"
+  },
+  {
+    "name": "Hacker’s Keyboard",
+    "y": "omvan",
+    "n": "",
+    "note": "PC-Tastatur mit eigener Ziffernreihe, Tab und Modifikatortasten auf dem Bildschirm.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.pocketworkstation.pckeyboard/",
+      "Code": "https://github.com/klausw/hackerskeyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "v1.41.1",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 2837713,
+    "en": "On-screen PC layout with a number row, Tab and modifier keys.",
+    "id": "hackers-keyboard",
+    "type": "special",
+    "extra": "j"
+  },
+  {
+    "name": "Son of Hacker’s Keyboard",
+    "y": "oman",
+    "n": "",
+    "note": "Bildschirmtastatur mit PC-Layout für Terminalanwendungen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/lu.knaff.alain.son_of_hacker/",
+      "Code": "https://github.com/AlainKnaff/hackerskeyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "1.43.16",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 2431286,
+    "en": "PC-style touch keyboard for terminal applications.",
+    "id": "son-of-hackers-keyboard",
+    "type": "special",
+    "extra": "j"
+  },
+  {
+    "name": "ReteKey",
+    "y": "omughxatn",
+    "n": "",
+    "note": "Hangul-Komposition auf physischen Tasten sowie mehrere koreanische Layouts.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.retekey/",
+      "Code": "https://github.com/rubidus-api/retekey_apk"
+    },
+    "kind": "F-Droid",
+    "ver": "0.2.16",
+    "lic": "MIT",
+    "flags": "",
+    "size": 766801,
+    "en": "Hangul composition with physical keys and multiple Korean layouts.",
+    "id": "retekey",
+    "type": "script",
+    "extra": "j"
+  },
+  {
+    "name": "KeyTab",
+    "y": "oplcbn",
+    "n": "",
+    "note": "Dateimanager mit Tabs und lokale Vorhersagen aus einem persönlichen Wörterbuch.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.piotv.keytab/",
+      "Code": "https://github.com/piot5/keytab"
+    },
+    "kind": "F-Droid",
+    "ver": "0.27",
+    "lic": "MIT",
+    "flags": "",
+    "size": 4153962,
+    "en": "Tabbed file manager and local predictions with a personal dictionary.",
+    "id": "keytab",
+    "type": "special",
+    "extra": "q"
+  },
+  {
+    "name": "BroadBoard",
+    "y": "omatn",
+    "n": "",
+    "note": "Große kontrastreiche Tasten für Menschen mit eingeschränktem Sehvermögen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.galagidae.broadboard/",
+      "Code": "https://github.com/galagidae/broadboard"
+    },
+    "kind": "F-Droid",
+    "ver": "2.2",
+    "lic": "GPL-3.0-or-later",
+    "flags": "",
+    "size": 4123470,
+    "en": "Large high-contrast keys for people with low vision.",
+    "id": "broadboard",
+    "type": "special",
+    "extra": ""
+  },
+  {
+    "name": "Kuaizi IME",
+    "y": "ougpn",
+    "n": "",
+    "note": "Kombinatorische Pinyin-Eingabe für chinesische Zeichen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.crazydan.studio.app.ime.kuaizi/",
+      "Code": "https://github.com/crazydan-studio/kuaizi-ime-android"
+    },
+    "kind": "F-Droid",
+    "ver": "3.1.1",
+    "lic": "LGPL-3.0-or-later",
+    "flags": "",
+    "size": 4318367,
+    "en": "Combinatorial touchscreen input for Chinese Pinyin.",
+    "id": "kuaizi-ime",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "Sumire Lite",
+    "y": "ouvplacn",
+    "n": "",
+    "note": "Japanische Konvertierung, Benutzerwörterbuch und lokale Textbausteine.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.kazumaproject.markdownhelperkeyboard.lite.fdroid/",
+      "Code": "https://github.com/KazumaProject/JapaneseKeyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "1.7.179-lite-fdroid",
+    "lic": "MIT",
+    "flags": "",
+    "size": 54950883,
+    "en": "Japanese conversion, user dictionary and text snippets.",
+    "id": "sumire-lite",
+    "type": "script",
+    "extra": "eq"
+  },
+  {
+    "name": "Trime",
+    "y": "oun",
+    "n": "",
+    "note": "Rime-basierte Eingabe für chinesische Schriftzeichen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.osfans.trime/",
+      "Code": "https://github.com/osfans/trime"
+    },
+    "kind": "F-Droid",
+    "ver": "3.3.13",
+    "lic": "GPL-3.0-or-later",
+    "flags": "",
+    "size": 15308614,
+    "en": "Rime-based input for Chinese characters.",
+    "id": "trime",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "Fcitx5",
+    "y": "omucn",
+    "n": "",
+    "note": "Mehrere Schriftsysteme über integrierte Module und externe Sprach-Plugins.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.fcitx.fcitx5.android/",
+      "Code": "https://github.com/fcitx5-android/fcitx5-android"
+    },
+    "kind": "F-Droid",
+    "ver": "0.1.3-0-g048f581c",
+    "lic": "LGPL-2.1-only",
+    "flags": "",
+    "size": 46106936,
+    "en": "Several scripts via built-in modules and optional language plugins.",
+    "id": "fcitx5",
+    "type": "script",
+    "extra": "e"
+  },
+  {
+    "name": "Xime IME",
+    "y": "ouvat",
+    "n": "n",
+    "note": "Chinesische Eingabe über Wubi und Pinyin.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.kingzcheung.xime/",
+      "Code": "https://github.com/ximeiorg/Xime"
+    },
+    "kind": "F-Droid",
+    "ver": "3.4.3",
+    "lic": "GPL-3.0-only",
+    "flags": "NonFreeNet",
+    "size": 33518076,
+    "en": "Chinese input with Wubi and Pinyin.",
+    "id": "xime-ime",
+    "type": "script",
+    "extra": "e"
+  },
+  {
+    "name": "Indic Keyboard",
+    "y": "omuan",
+    "n": "",
+    "note": "Indische Sprachen und Englisch mit verschiedenen Tastaturbelegungen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.smc.inputmethod.indic/",
+      "Code": "https://gitlab.com/indicproject/Indic-Keyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "4.0.1-offline",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 8511037,
+    "en": "Multiple layouts for Indic languages and English.",
+    "id": "indic-keyboard",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "Jyutping",
+    "y": "omsupatn",
+    "n": "",
+    "note": "Kantonesische Eingabe mit Aussprachehilfen und Wörterbuch.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.jyutping.jyutping/",
+      "Code": "https://github.com/yuetyam/jyutping-android"
+    },
+    "kind": "F-Droid",
+    "ver": "0.68.0",
+    "lic": "CC0-1.0",
+    "flags": "",
+    "size": 48156454,
+    "en": "Cantonese input with pronunciation guides and a dictionary.",
+    "id": "jyutping",
+    "type": "script",
+    "extra": "e"
+  },
+  {
+    "name": "Zinna IME",
+    "y": "ougplatcbn",
+    "n": "",
+    "note": "Japanische Mozc-Konvertierung auf dem Gerät und verschlüsselter Export.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/io.github.soichi11208.zinna/",
+      "Code": "https://github.com/soichi11208/Zinna-IME"
+    },
+    "kind": "F-Droid",
+    "ver": "0.1.2",
+    "lic": "Apache-2.0",
+    "flags": "",
+    "size": 37770788,
+    "en": "On-device Japanese Mozc conversion with encrypted export.",
+    "id": "zinna-ime",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "Unmukto",
+    "y": "outn",
+    "n": "",
+    "note": "Bengalische Eingabe nach dem Probhat-Layout.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.mua.unmukto/",
+      "Code": "https://github.com/maifeeulasad/unmukto"
+    },
+    "kind": "F-Droid",
+    "ver": "1.8",
+    "lic": "GPL-3.0-or-later",
+    "flags": "",
+    "size": 2253489,
+    "en": "Bengali input with the Probhat layout.",
+    "id": "unmukto",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "KryptEY",
+    "y": "otcn",
+    "n": "",
+    "note": "Ver- und Entschlüsselung unabhängig von der Messenger-App.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.amnesica.kryptey/",
+      "Code": "https://github.com/amnesica/KryptEY"
+    },
+    "kind": "F-Droid",
+    "ver": "0.1.5",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 17439965,
+    "en": "Encrypt and decrypt messages independently of the messaging app.",
+    "id": "kryptey",
+    "type": "special",
+    "extra": ""
+  },
+  {
+    "name": "Brailliac",
+    "y": "oan",
+    "n": "",
+    "note": "Braille-Eingabe im Zellmodus und weitere Modi zum Üben.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.lukeneedham.braillekeyboard/",
+      "Code": "https://github.com/Brailliac/BrailleKeyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "1.4.2",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 1720509,
+    "en": "Braille cell input and practice modes.",
+    "id": "brailliac",
+    "type": "special",
+    "extra": ""
+  },
+  {
+    "name": "DroidTR IME",
+    "y": "ompatn",
+    "n": "",
+    "note": "Türkische und englische Belegungen mit Wortvorschlägen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.droidtr.keyboard/",
+      "Code": "https://gitlab.com/droidtr/org.droidtr.keyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "7.7.3",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 83680,
+    "en": "Turkish and English layouts with word suggestions.",
+    "id": "droidtr-ime",
+    "type": "general",
+    "extra": "e"
+  },
+  {
+    "name": "Ethic Keyboard",
+    "y": "ogtn",
+    "n": "wp",
+    "note": "Minimalistische Eingabe mit Wischaktionen und anpassbaren Farben.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.jpi59.teclado/",
+      "Code": "https://github.com/IDEH-Labs/ethic-keyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "6.6.6",
+    "lic": "GPL-3.0-or-later",
+    "flags": "",
+    "size": 641790,
+    "en": "Minimal typing interface with gestures and colour settings.",
+    "id": "ethic-keyboard",
+    "type": "general",
+    "extra": ""
+  },
+  {
+    "name": "Sithakuru",
+    "y": "omugatn",
+    "n": "",
+    "note": "Englisch, Wijesekara und Singlish für singhalesische Texte.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/sithakuru.sinhala.keyboard/",
+      "Code": "https://codeberg.org/sinhala/sithakuru"
+    },
+    "kind": "F-Droid",
+    "ver": "2.0.0",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 214164,
+    "en": "English, Wijesekara and Singlish for Sinhala text.",
+    "id": "sithakuru",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "WhisperType",
+    "y": "ogvplc",
+    "n": "n",
+    "note": "Lokales Diktieren neben einer vollständigen QWERTY-Tastatur.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/me.trion.whispertype/",
+      "Code": "https://github.com/Trion129/WhisperTypeKeyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "1.6.3",
+    "lic": "MIT",
+    "flags": "NonFreeNet",
+    "size": 42617272,
+    "en": "On-device dictation alongside a full QWERTY keyboard.",
+    "id": "whispertype",
+    "type": "general",
+    "extra": "ed"
+  },
+  {
+    "name": "Ezhuthola",
+    "y": "ouprltcn",
+    "n": "",
+    "note": "Umschrift von Manglish in Malayalam mit lernenden Vorschlägen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.rr.numio.ezhuthola/",
+      "Code": "https://github.com/rag-creation/ezhuthola"
+    },
+    "kind": "F-Droid",
+    "ver": "0.7.0",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 4242622,
+    "en": "Manglish to Malayalam transliteration with learned suggestions.",
+    "id": "ezhuthola",
+    "type": "script",
+    "extra": "ei"
+  },
+  {
+    "name": "Guileless Bopomofo",
+    "y": "ouhxplan",
+    "n": "",
+    "note": "Physische und virtuelle Bopomofo-Layouts mit lernender Phrasenauswahl.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.ghostsinthelab.apps.guilelessbopomofo/",
+      "Code": "https://github.com/hiroshiyui/GuilelessBopomofo"
+    },
+    "kind": "F-Droid",
+    "ver": "5.3.3",
+    "lic": "GPL-2.0-or-later",
+    "flags": "",
+    "size": 13878074,
+    "en": "Virtual and physical Bopomofo layouts and adaptive phrase selection.",
+    "id": "guileless-bopomofo",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "T16Fling",
+    "y": "ogn",
+    "n": "",
+    "note": "Richtungseingabe auf einem Raster aus 16 großen Tasten.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/es.ideotec.t16fling/",
+      "Code": "https://gitlab.com/ideotec/t16fling"
+    },
+    "kind": "F-Droid",
+    "ver": "1.3.0",
+    "lic": "GPL-3.0-or-later",
+    "flags": "",
+    "size": 3557100,
+    "en": "Directional input on a grid of 16 large keys.",
+    "id": "t16fling",
+    "type": "special",
+    "extra": ""
+  },
+  {
+    "name": "Key Mapper GUI Keyboard",
+    "y": "onmuprat",
+    "n": "",
+    "note": "Archivierte Begleittastatur für Key Mapper mit eigenem Wörterbuch und Korrekturen. Funktionen der Haupt-App sind ausgenommen.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/io.github.sds100.keymapper.inputmethod.latin/",
+      "Code": "https://github.com/keymapperorg/KeyMapperKeyboard",
+      "XML · 1": "https://github.com/keymapperorg/KeyMapperOpenBoard/blob/v1.4.6/app/src/main/res/xml/prefs_screen_correction.xml",
+      "XML · 2": "https://github.com/keymapperorg/KeyMapperOpenBoard/blob/v1.4.6/app/src/main/res/xml/prefs_screen_appearance.xml",
+      "Layouts": "https://github.com/keymapperorg/KeyMapperOpenBoard/blob/v1.4.6/app/src/main/res/xml/method.xml"
+    },
+    "kind": "F-Droid",
+    "ver": "1.4.6",
+    "lic": "GPL-3.0-only",
+    "flags": "",
+    "size": 53271302,
+    "en": "Archived Key Mapper companion with its own dictionary and corrections. Features of the separate parent app are excluded.",
+    "id": "key-mapper-gui-keyboard",
+    "type": "special",
+    "extra": "q"
+  },
+  {
+    "name": "FlickArray",
+    "y": "omugn",
+    "n": "",
+    "note": "Chinesische Zeicheneingabe mit Richtungsbewegungen und Sprachwechsel.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.crest247.flickarraykeyboard/",
+      "Code": "https://github.com/crest247/FlickArrayKeyboard"
+    },
+    "kind": "F-Droid",
+    "ver": "1.0.3",
+    "lic": "MIT",
+    "flags": "",
+    "size": 1336618,
+    "en": "Chinese character entry with directional flicks and language switching.",
+    "id": "flickarray",
+    "type": "script",
+    "extra": "e"
+  },
+  {
+    "name": "Parakeetype",
+    "kind": "F-Droid",
+    "lic": "GPL-3.0-only",
+    "ver": "0.6.0",
+    "size": 58817559,
+    "flags": "",
+    "y": "von",
+    "n": "",
+    "note": "Lokale Transkription mit Parakeet Ultra als IME und systemweiter Spracherkennungsdienst.",
+    "en": "On-device Parakeet Ultra transcription as an IME and system speech service.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.schabi.parakeetype/",
+      "Code": "https://github.com/theScrabi/Parakeetype"
+    },
+    "id": "parakeetype",
+    "type": "voice",
+    "extra": "d"
+  },
+  {
+    "name": "Sayboard",
+    "kind": "F-Droid",
+    "lic": "GPL-3.0-only",
+    "ver": "v4.2.1",
+    "size": 12932561,
+    "flags": "",
+    "y": "mvo",
+    "n": "n",
+    "note": "Lokale Spracheingabe mit herunterladbaren oder selbst importierten Vosk-Modellen.",
+    "en": "Local voice input with downloadable or imported Vosk models.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.elishaazaria.sayboard/",
+      "Code": "https://github.com/ElishaAz/Sayboard"
+    },
+    "id": "sayboard",
+    "type": "voice",
+    "extra": "d"
+  },
+  {
+    "name": "Voxscribe",
+    "kind": "F-Droid",
+    "lic": "MIT",
+    "ver": "1.0.5",
+    "size": 12261074,
+    "flags": "",
+    "y": "mvon",
+    "n": "",
+    "note": "Lokales Diktieren mit whisper.cpp und einer selbst ausgewählten Modelldatei.",
+    "en": "Dictation with whisper.cpp and a user-supplied multilingual model file.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.y20k.voxscribe/",
+      "Code": "https://codeberg.org/y20k/voxscribe"
+    },
+    "id": "voxscribe",
+    "type": "voice",
+    "extra": "d"
+  },
+  {
+    "name": "Whisper",
+    "kind": "F-Droid",
+    "lic": "MIT",
+    "ver": "3.9",
+    "size": 20615890,
+    "flags": "NonFreeNet",
+    "y": "mvo",
+    "n": "n",
+    "note": "Erkennt Sprache nach dem Modelldownload lokal und kann separat ins Englische übersetzen.",
+    "en": "Offline recognition after model download. Translation into English is available in the standalone app.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.woheller69.whisper/",
+      "Code": "https://github.com/woheller69/whisperIME"
+    },
+    "id": "whisper",
+    "type": "voice",
+    "extra": "d"
+  },
+  {
+    "name": "Whisper+",
+    "kind": "F-Droid",
+    "lic": "GPL-3.0-only",
+    "ver": "2.1",
+    "size": 36791203,
+    "flags": "",
+    "y": "mvon",
+    "n": "",
+    "note": "Offline-Spracherkennung mit Whisper-Modellen und separater App.",
+    "en": "Offline recognition with Whisper models and a companion app.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.woheller69.whisperplus/",
+      "Code": "https://github.com/woheller69/whisperIMEplus"
+    },
+    "id": "whisper+",
+    "type": "voice",
+    "extra": "d"
+  },
+  {
+    "name": "VocaPhone",
+    "kind": "F-Droid",
+    "lic": "AGPL-3.0-only",
+    "ver": "0.2.11",
+    "size": 22003598,
+    "flags": "",
+    "y": "vo",
+    "n": "n",
+    "note": "Diktat auf dem Telefon oder über einen selbst betriebenen Server.",
+    "en": "Dictate on the phone or via a self-hosted gateway.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.vocahq.vocaphone/",
+      "Code": "https://github.com/VocaHQ/vocaphone"
+    },
+    "id": "vocaphone",
+    "type": "voice",
+    "extra": "d"
+  },
+  {
+    "name": "Sime",
+    "kind": "F-Droid",
+    "lic": "Apache-2.0",
+    "ver": "0.17.2",
+    "size": 51901276,
+    "flags": "",
+    "y": "uplacon",
+    "n": "",
+    "note": "Pinyin mit T9, lokal gelernten Phrasen und GRU-Modell für die Kandidatenauswahl.",
+    "en": "Pinyin and T9 with local phrase learning and a GRU candidate reranker.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/com.shiyu.sime/",
+      "Code": "https://github.com/Ismantic/SimeApp"
+    },
+    "id": "sime",
+    "type": "script",
+    "extra": "e"
+  },
+  {
+    "name": "Stroke Input Method",
+    "kind": "F-Droid",
+    "lic": "GPL-3.0-only",
+    "ver": "1.8.0",
+    "size": 1845651,
+    "flags": "",
+    "y": "upon",
+    "n": "l",
+    "note": "Strichfolgen für vereinfachte und traditionelle chinesische Zeichen.",
+    "en": "Enter simplified and traditional Chinese characters by stroke sequence.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/io.github.yawnoc.strokeinput/",
+      "Code": "https://github.com/stroke-input/stroke-input-android"
+    },
+    "id": "stroke-input-method",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "RakuRaku IME",
+    "kind": "F-Droid",
+    "lic": "GPL-3.0-or-later",
+    "ver": "1.1.0",
+    "size": 7591120,
+    "flags": "",
+    "y": "mupaon",
+    "n": "",
+    "note": "Traditionelle chinesische Zeichen nach Radikalen sowie englische Wortvorschläge.",
+    "en": "Radical-based Traditional Chinese input and English word predictions.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/org.ghostsinthelab.app.rakurakuime/",
+      "Code": "https://github.com/hiroshiyui/RakuRakuIME"
+    },
+    "id": "rakuraku-ime",
+    "type": "script",
+    "extra": "ef"
+  },
+  {
+    "name": "BoshiamyIME",
+    "kind": "F-Droid",
+    "lic": "GPL-3.0-only",
+    "ver": "1.3.0",
+    "size": 2566826,
+    "flags": "NonFreeNet",
+    "y": "muplato",
+    "n": "n",
+    "note": "Boshiamy, Zhuyin, T9 und Englisch mit lokal gelernten Phrasen.",
+    "en": "Boshiamy, Zhuyin, T9 and English input with local phrase learning.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/tw.igg.boshiamyime/",
+      "Code": "https://github.com/Solo-man-IGG/IgG-BoshiamyIME"
+    },
+    "id": "boshiamyime",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "Sweetlime",
+    "kind": "F-Droid",
+    "lic": "GPL-3.0-only",
+    "ver": "7.6.0",
+    "size": 4217469,
+    "flags": "",
+    "y": "uao",
+    "n": "n",
+    "note": "Mehrere chinesische Eingabeverfahren wie Zhuyin, Cangjie und Wubi.",
+    "en": "Chinese input schemes including Zhuyin, Cangjie and Wubi.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/net.toload.main.hd/",
+      "Code": "https://github.com/plateaukao/sweetlime"
+    },
+    "id": "sweetlime",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "FutharkBoard",
+    "kind": "F-Droid",
+    "lic": "MIT",
+    "ver": "1.1.0",
+    "size": 4895357,
+    "flags": "",
+    "y": "uon",
+    "n": "",
+    "note": "Systemweite Eingabe von Runen des älteren Futhark.",
+    "en": "System-wide keyboard for Elder Futhark runes.",
+    "links": {
+      "F-Droid": "https://f-droid.org/packages/de.drmaxnix.futharkboard/",
+      "Code": "https://git.tjdev.de/DrMaxNix/futharkboard"
+    },
+    "id": "futharkboard",
+    "type": "script",
+    "extra": ""
+  },
+  {
+    "name": "RimBoard",
+    "kind": "GitHub",
+    "lic": "MIT",
+    "ver": "Offline",
+    "size": 0,
+    "flags": "",
+    "y": "mugwprlatcbno",
+    "n": "v",
+    "note": "Offline-Variante mit lokalen Wortgesten, Vorhersage und exportierbaren Designs. Die Online-Variante hat andere Rechte.",
+    "en": "Offline build with glide typing, local predictions and shareable themes. The online build has different permissions.",
+    "links": {
+      "GitHub": "https://github.com/An0nym010/rimboard"
+    },
+    "id": "rimboard",
+    "type": "general",
+    "extra": "efq"
+  },
+  {
+    "name": "Humming",
+    "kind": "GitHub",
+    "lic": "Apache-2.0",
+    "ver": "Android",
+    "size": 0,
+    "flags": "",
+    "y": "muwvpatco",
+    "n": "",
+    "note": "FlorisBoard-Basis mit lokaler Spracheingabe, phonetischem Bengali und geteiltem Layout.",
+    "en": "FlorisBoard-based keyboard with local dictation, phonetic Bengali and split layouts.",
+    "links": {
+      "GitHub": "https://github.com/muhib-karim/humming-keyboard"
+    },
+    "id": "humming",
+    "type": "general",
+    "extra": "efdi"
+  },
+  {
+    "name": "Dictus",
+    "kind": "GitHub",
+    "lic": "MIT",
+    "ver": "Android",
+    "size": 0,
+    "flags": "",
+    "y": "mvplao",
+    "n": "",
+    "note": "Lokale Diktiermodelle mit französischen und englischen Vorhersagen für AZERTY und QWERTY.",
+    "en": "Offline dictation and French and English predictions on AZERTY and QWERTY layouts.",
+    "links": {
+      "GitHub": "https://github.com/getdictus/dictus-android"
+    },
+    "id": "dictus",
+    "type": "general",
+    "extra": "dq"
+  },
+  {
+    "name": "WhisperInput",
+    "kind": "GitHub",
+    "lic": "MIT",
+    "ver": "Android",
+    "size": 0,
+    "flags": "",
+    "y": "vo",
+    "n": "",
+    "note": "Experimentelle englische Spracheingabe mit Whisper und Satzzeichen.",
+    "en": "Experimental English voice input with Whisper and punctuation keys.",
+    "links": {
+      "GitHub": "https://github.com/alex-vt/WhisperInput"
+    },
+    "id": "whisperinput",
+    "type": "voice",
+    "extra": "d"
+  },
+  {
+    "name": "OpenBoard",
+    "kind": "GitHub",
+    "lic": "GPL-3.0",
+    "ver": "Android",
+    "size": 0,
+    "flags": "",
+    "y": "mcouprat",
+    "n": "w",
+    "note": "AOSP-basierte Tastatur mit Sprachwörterbüchern und Zwischenablage. Vorgänger von HeliBoard.",
+    "en": "AOSP-based keyboard with language dictionaries and clipboard history. Predecessor of HeliBoard.",
+    "links": {
+      "GitHub": "https://github.com/openboard-team/openboard",
+      "XML · 1": "https://github.com/openboard-team/openboard/blob/master/app/src/main/res/xml/prefs_screen_correction.xml",
+      "XML · 2": "https://github.com/openboard-team/openboard/blob/master/app/src/main/res/xml/prefs_screen_appearance.xml",
+      "Layouts": "https://github.com/openboard-team/openboard/blob/master/app/src/main/res/xml/method.xml"
+    },
+    "id": "openboard",
+    "type": "general",
+    "extra": "fq"
+  },
+  {
+    "name": "Simple Mobile Tools Keyboard",
+    "kind": "GitHub",
+    "lic": "GPL-3.0",
+    "ver": "Android",
+    "size": 0,
+    "flags": "",
+    "y": "matco",
+    "n": "",
+    "note": "Simple Mobile Tools bietet angeheftete Textbausteine und eigene Farben.",
+    "en": "Simple Mobile Tools keyboard with pinned clips and custom colours.",
+    "links": {
+      "GitHub": "https://github.com/SimpleMobileTools/Simple-Keyboard"
+    },
+    "id": "simple-mobile-tools-keyboard",
+    "type": "general",
+    "extra": ""
+  }
+]

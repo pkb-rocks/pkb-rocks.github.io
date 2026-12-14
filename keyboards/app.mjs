@@ -71,27 +71,20 @@ const I18N = {
   en: {
     pageTitle: 'Android Keyboard Atlas · pkb.rocks',
     skipToContent: 'Skip to main content',
-    brandTitle: 'Keyboard Atlas',
+    brandTitle: 'Android Keyboard Atlas',
     navLabel: 'Primary views',
     langLabel: 'Language',
     themeLabel: 'Colour theme',
     themeOptions: { auto: 'System', light: 'Light', dark: 'Dark' },
     tabs: { ranking: 'Ranking', compare: 'Compare', method: 'Methodology' },
-    kicker: `Android · Plektra Project (pkb.rocks) · Updated ${DATA_DATE}`,
-    headings: {
-      ranking: 'Android Keyboard Atlas',
-      compare: 'Side-by-side comparison',
-      method: 'Methodology, scope & limitations'
-    },
-    subtitles: {
-      ranking: 'Compare 68 Android keyboards across 18 scored criteria and 6 extra features.',
-      compare: 'Compare 1 to 4 keyboards across all 18 scored criteria, 6 unscored extra features, notes, and primary sources.',
-      method: 'How evidence is classified, what the scores mean, and where editorial limits apply.'
-    },
     weightsBtn: 'Weights',
-    exportCsv: 'Export CSV',
-    disclosureText: "The Plektra team publishes this comparison and includes its own keyboard. We score documented features. Missing evidence earns zero points. Typing performance has not been tested.",
-    disclosureLink: 'Scope & methodology',
+    exportCsv: 'CSV',
+    disclosureText: "ⓘ Maintained by Plektra · documented features only (?=0) ·",
+    disclosureTooltip: "The Plektra team maintains this comparison and includes its own keyboard. Missing evidence earns zero points. Typing performance has not been tested.",
+    disclosureLink: 'Methodology →',
+    filterBtn: 'Filters',
+    popoverCoreLabel: 'Core filters',
+    evidenceCols: { rank: 'Rank', score: 'Score', doc: 'Doc', unk: '?', extra: 'Extra' },
     weightsHeading: 'Adjust category weights',
     weightsHint: "Set a weight to 0 to ignore that category. Only the ranking changes. The chart always shows the original counts.",
     equalWeights: 'Equal weights',
@@ -120,11 +113,11 @@ const I18N = {
       script: 'Script & language',
       voice: 'Voice'
     },
-    coreFilterLabel: 'Scored filters',
-    extraFilterLabel: 'Extra features (unscored)',
+    extraToggleLabel: 'Extra features',
+    extraFilterLabel: 'Unscored',
     coreFilterNames: {
       o: 'Open source',
-      h: 'Hardware keys',
+      h: 'Hardware',
       s: 'Mixed languages',
       n: 'No INTERNET'
     },
@@ -136,10 +129,10 @@ const I18N = {
       j: 'Terminal keys',
       q: 'Personal dictionary'
     },
-    resetFilters: 'Reset filters',
+    resetFilters: 'Reset',
     countAll: n => `${n} keyboards`,
     countFiltered: (shown, total) => `${shown} of ${total} keyboards`,
-    rankScopeNote: total => `Global ranks are computed across all ${total} keyboards before filtering.`,
+    rankScopeNote: total => `Ranked across all ${total}`,
     rankLegendDoc: 'Weighted score (/100)',
     rankLegendUnk: 'Unknown (? = 0 pts)',
     cols: { rank: 'Rank', keyboard: 'Keyboard', coverage: 'Score & evidence', score: '/ 100', compare: 'Cmp' },
@@ -265,27 +258,20 @@ const I18N = {
   de: {
     pageTitle: 'Android-Tastenatlas · pkb.rocks',
     skipToContent: 'Zum Hauptinhalt springen',
-    brandTitle: 'Tastenatlas',
+    brandTitle: 'Android-Tastenatlas',
     navLabel: 'Hauptansichten',
     langLabel: 'Sprache',
     themeLabel: 'Farbschema',
     themeOptions: { auto: 'System', light: 'Hell', dark: 'Dunkel' },
     tabs: { ranking: 'Ranking', compare: 'Direktvergleich', method: 'Methodik' },
-    kicker: `Android · Plektra-Projekt (pkb.rocks) · Stand ${DATA_DATE}`,
-    headings: {
-      ranking: 'Android-Tastenatlas',
-      compare: 'Direktvergleich',
-      method: 'Methodik, Umfang & Grenzen'
-    },
-    subtitles: {
-      ranking: 'Vergleiche 68 Android-Tastaturen anhand von 18 Kriterien und 6 Zusatzmerkmalen.',
-      compare: 'Vergleiche 1 bis 4 Tastaturen in allen 18 bewerteten Kriterien, 6 unbewerteten Zusatzmerkmalen, Hinweisen und Quellen.',
-      method: 'Wie Belege eingeordnet werden, was die Punktzahl aussagt und wo die Grenzen liegen.'
-    },
     weightsBtn: 'Gewichtung',
-    exportCsv: 'CSV exportieren',
-    disclosureText: "Wir entwickeln Plektra und führen unsere eigene Tastatur im Vergleich. Wir bewerten dokumentierte Funktionen. Fehlende Belege zählen null Punkte. Die Tippqualität wurde nicht getestet.",
-    disclosureLink: 'Umfang & Methodik',
+    exportCsv: 'CSV',
+    disclosureText: "ⓘ Redaktion: Plektra-Team · nur belegte Merkmale (?=0) ·",
+    disclosureTooltip: "Das Plektra-Team pflegt diesen Vergleich und führt die eigene Tastatur mit auf. Fehlende Belege zählen null Punkte. Die Tippqualität wurde nicht getestet.",
+    disclosureLink: 'Methodik →',
+    filterBtn: 'Filter',
+    popoverCoreLabel: 'Kernfilter',
+    evidenceCols: { rank: 'Rang', score: 'Pkt.', doc: 'Belegt', unk: '?', extra: 'Zusatz' },
     weightsHeading: 'Kategorien gewichten',
     weightsHint: "Mit 0 schließt du eine Kategorie aus der Wertung aus. Nur die Rangfolge ändert sich. Das Diagramm zeigt weiterhin die ursprünglichen Werte.",
     equalWeights: 'Gleich gewichten',
@@ -314,13 +300,13 @@ const I18N = {
       script: 'Schrift & Sprache',
       voice: 'Spracheingabe'
     },
-    coreFilterLabel: 'Kernfilter',
-    extraFilterLabel: 'Zusatzmerkmale (ohne Wertung)',
+    extraToggleLabel: 'Zusatzmerkmale',
+    extraFilterLabel: 'Ohne Wertung',
     coreFilterNames: {
       o: 'Freier Quellcode',
-      h: 'Hardware-Tasten',
+      h: 'Hardware',
       s: 'Sprachmix',
-      n: 'Ohne Internetberechtigung'
+      n: 'Ohne INTERNET'
     },
     extraFilterShort: {
       e: 'Emoji',
@@ -330,10 +316,10 @@ const I18N = {
       j: 'Terminal-Tasten',
       q: 'Wörterbuch'
     },
-    resetFilters: 'Filter zurücksetzen',
+    resetFilters: 'Zurücksetzen',
     countAll: n => `${n} Tastaturen`,
     countFiltered: (shown, total) => `${shown} von ${total} Tastaturen`,
-    rankScopeNote: total => `Die Ränge werden immer zuerst über alle ${total} Tastaturen berechnet, dann gefiltert.`,
+    rankScopeNote: total => `Rang aus allen ${total}`,
     rankLegendDoc: 'Gewichtete Punkte (/100)',
     rankLegendUnk: 'Offen (? = 0 Pkt.)',
     cols: { rank: 'Rang', keyboard: 'Tastatur', coverage: 'Punkte & Belege', score: '/ 100', compare: 'Vgl.' },
@@ -481,6 +467,8 @@ const state = {
   extraFilters: [],
   page: 0,
   weightsOpen: false,
+  filterPopoverOpen: false,
+  hoveredId: null,
   loaded: false,
   openDetailId: null
 };
@@ -565,7 +553,14 @@ function effectiveTheme() {
 
 function applyTheme() {
   document.documentElement.dataset.theme = effectiveTheme();
-  $('themeSelect').value = state.theme;
+  const icon = state.theme === 'dark' ? '☾' : state.theme === 'light' ? '☀' : '◐';
+  const label = `${t().themeLabel}: ${t().themeOptions[state.theme]}`;
+  const btn = $('themeToggleBtn');
+  if (btn) {
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    $('themeIcon').textContent = icon;
+  }
 }
 
 function seriesColor(index) {
@@ -751,11 +746,11 @@ function hasActiveFilters() {
   );
 }
 
-function renderRadarSvg(selectedApps) {
+function renderRadarSvg(selectedApps, hoveredApp = null) {
   const dict = t();
-  const cx = 195;
-  const cy = 152;
-  const maxR = 104;
+  const cx = 230;
+  const cy = 182;
+  const maxR = 136;
   const step = maxR / 3;
   const xy = (axisIdx, radius) => {
     const angle = (axisIdx * Math.PI) / 3;
@@ -766,7 +761,7 @@ function renderRadarSvg(selectedApps) {
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(' ');
 
-  let svg = `<svg class="radar-svg" viewBox="0 0 390 304" role="img" aria-label="${esc(dict.radarAria)}">`;
+  let svg = `<svg class="radar-svg" viewBox="0 0 460 364" role="img" aria-label="${esc(dict.radarAria)}">`;
 
   for (let level = 3; level >= 1; level--) {
     const fillClass = level % 2 === 1 ? 'radar-ring-alt' : 'radar-ring-card';
@@ -775,18 +770,22 @@ function renderRadarSvg(selectedApps) {
 
   axes.forEach((axis, j) => {
     const [x, y] = xy(j, maxR);
-    const [lx, ly] = xy(j, maxR + 20);
+    const [lx, ly] = xy(j, maxR + 18);
     const anchor = j % 3 === 0 ? 'middle' : j < 3 ? 'start' : 'end';
-    const dy = j === 0 ? -2 : j === 3 ? 11 : 4;
+    const dy = j === 0 ? -4 : j === 3 ? 13 : 4;
     svg += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="radar-ring"/>`;
     svg += `<text x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}" class="radar-axis-label">${esc(axisLabel(axis))}</text>`;
   });
 
-  // Scale numerals 1, 2, 3 along top axis offset slightly right
+  // Scale numerals 1, 2, 3 placed cleanly along 30° bisector so "3" never collides with top vertex
   for (let level = 1; level <= 3; level++) {
-    const y = cy - level * step;
-    svg += `<text x="${cx + 5}" y="${(y + 3).toFixed(1)}" class="radar-scale-label">${level}</text>`;
+    const r = level * step * 0.866;
+    const sx = cx + Math.sin(Math.PI / 6) * r + 4;
+    const sy = cy - Math.cos(Math.PI / 6) * r + 3;
+    svg += `<text x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" class="radar-scale-label">${level}</text>`;
   }
+
+  const hoverIsSelected = hoveredApp && selectedApps.some(a => a.id === hoveredApp.id);
 
   selectedApps.forEach((app, idx) => {
     const c = seriesColor(idx);
@@ -794,30 +793,38 @@ function renderRadarSvg(selectedApps) {
     const shape = SERIES_SHAPES[idx % SERIES_SHAPES.length];
     const vals = app.values || counts(app);
     const dashAttr = dash ? ` stroke-dasharray="${dash}"` : '';
+    const isDim = (hoverIsSelected && hoveredApp.id !== app.id) || (hoveredApp && !hoverIsSelected);
 
-    svg += `<polygon points="${polyPoints(j => vals[j] * step)}" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" fill="${c}" fill-opacity="0.11"${dashAttr}/>`;
+    svg += `<g class="radar-series${isDim ? ' is-dim' : ''}">`;
+    svg += `<polygon points="${polyPoints(j => vals[j] * step)}" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" fill="${c}" fill-opacity="0.13"${dashAttr}/>`;
 
     axes.forEach((axis, j) => {
       const v = vals[j];
       const [px, py] = xy(j, v * step);
       const title = `${app.name} · ${axisLabel(axis)}: ${v}/3`;
-      const r = 4.8 - idx * 0.35;
+      const r = 5.4 - idx * 0.35;
       if (shape === 'circle') {
-        svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" stroke="var(--surface)" stroke-width="1.2"><title>${esc(title)}</title></circle>`;
+        svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" stroke="var(--surface)" stroke-width="1.3"><title>${esc(title)}</title></circle>`;
       } else if (shape === 'square') {
         const s = r * 1.75;
-        svg += `<rect x="${(px - s / 2).toFixed(1)}" y="${(py - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="1" fill="${c}" stroke="var(--surface)" stroke-width="1.2"><title>${esc(title)}</title></rect>`;
+        svg += `<rect x="${(px - s / 2).toFixed(1)}" y="${(py - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="1.2" fill="${c}" stroke="var(--surface)" stroke-width="1.3"><title>${esc(title)}</title></rect>`;
       } else if (shape === 'diamond') {
         const d = r * 1.25;
         const pts = `${px.toFixed(1)},${(py - d).toFixed(1)} ${(px + d).toFixed(1)},${py.toFixed(1)} ${px.toFixed(1)},${(py + d).toFixed(1)} ${(px - d).toFixed(1)},${py.toFixed(1)}`;
-        svg += `<polygon points="${pts}" fill="${c}" stroke="var(--surface)" stroke-width="1.2"><title>${esc(title)}</title></polygon>`;
+        svg += `<polygon points="${pts}" fill="${c}" stroke="var(--surface)" stroke-width="1.3"><title>${esc(title)}</title></polygon>`;
       } else {
         const h = r * 1.3;
         const pts = `${px.toFixed(1)},${(py - h).toFixed(1)} ${(px + h).toFixed(1)},${(py + h * 0.85).toFixed(1)} ${(px - h).toFixed(1)},${(py + h * 0.85).toFixed(1)}`;
-        svg += `<polygon points="${pts}" fill="${c}" stroke="var(--surface)" stroke-width="1.2"><title>${esc(title)}</title></polygon>`;
+        svg += `<polygon points="${pts}" fill="${c}" stroke="var(--surface)" stroke-width="1.3"><title>${esc(title)}</title></polygon>`;
       }
     });
+    svg += '</g>';
   });
+
+  if (hoveredApp && !hoverIsSelected) {
+    const vals = hoveredApp.values || counts(hoveredApp);
+    svg += `<polygon class="radar-ghost" points="${polyPoints(j => vals[j] * step)}" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linejoin="round" fill="var(--ink)" fill-opacity="0.08"/>`;
+  }
 
   svg += '</svg>';
   return svg;
@@ -853,11 +860,7 @@ function renderStaticChrome() {
   $('brandTitle').textContent = dict.brandTitle;
   $('mainNav').setAttribute('aria-label', dict.navLabel);
   $('langGroup').setAttribute('aria-label', dict.langLabel);
-  $('themeLabel').textContent = dict.themeLabel;
-  $('themeSelect').setAttribute('aria-label', dict.themeLabel);
-  $('optThemeAuto').textContent = dict.themeOptions.auto;
-  $('optThemeLight').textContent = dict.themeOptions.light;
-  $('optThemeDark').textContent = dict.themeOptions.dark;
+  applyTheme();
 
   $('tabRanking').textContent = dict.tabs.ranking;
   $('tabCompareLabel').textContent = dict.tabs.compare;
@@ -875,17 +878,15 @@ function renderStaticChrome() {
     else btn.removeAttribute('aria-current');
   });
 
-  $('heroKicker').textContent = dict.kicker;
-  $('pageHeading').textContent = dict.headings[state.tab];
-  $('pageSubtitle').textContent = dict.subtitles[state.tab];
-
   const isMethod = state.tab === 'method';
-  $('heroActions').hidden = isMethod;
-  $('weightToggleLabel').textContent = dict.weightsBtn;
   $('exportCsvLabel').textContent = dict.exportCsv;
+  $('exportCsvBtn').title = dict.exportCsv;
+  $('weightToggle').setAttribute('aria-label', dict.weightsHeading);
+  $('weightToggle').title = dict.weightsHeading;
 
-  const presetIdx = matchingPresetIndex();
-  $('weightPresetBadge').textContent = presetIdx >= 0 ? dict.presets[presetIdx] : dict.presetCustom;
+  const isCustom = matchingPresetIndex() === -1;
+  $('weightSplit').classList.toggle('is-custom', isCustom);
+  $('weightSplit').classList.toggle('is-open', !isMethod && state.weightsOpen);
 
   if (isMethod) {
     $('weightsPanel').hidden = true;
@@ -896,13 +897,12 @@ function renderStaticChrome() {
   }
 
   $('disclosureText').textContent = dict.disclosureText;
+  $('disclosureBanner').title = dict.disclosureTooltip;
   $('disclosureLink').textContent = dict.disclosureLink;
-  $('disclosureLink').hidden = isMethod;
 
   $('weightsHeading').textContent = dict.weightsHeading;
   $('weightsHint').textContent = dict.weightsHint;
   $('equalWeightsBtn').textContent = dict.equalWeights;
-  $('presetButtons').setAttribute('aria-label', dict.presetsLabel);
 
   $('footerHomeLink').textContent = dict.footerHome;
   $('footerLegalLink').textContent = dict.footerLegal;
@@ -917,13 +917,6 @@ function renderStaticChrome() {
 }
 
 function renderWeightsPanel() {
-  const dict = t();
-  const activePreset = matchingPresetIndex();
-
-  $('presetButtons').innerHTML = dict.presets.map((label, idx) => (
-    `<button type="button" class="preset-btn" data-preset="${idx}" aria-pressed="${idx === activePreset}">${esc(label)}</button>`
-  )).join('');
-
   $('slidersGrid').innerHTML = axes.map((axis, idx) => {
     const criteriaText = [...axis[0]].map(k => featureLabel(k)).join(' · ');
     return `
@@ -939,7 +932,7 @@ function renderWeightsPanel() {
   }).join('');
 }
 
-function renderRankingToolbar() {
+function renderRankingToolbar(filteredCount = state.apps.length) {
   const dict = t();
   const searchEl = $('searchInput');
   searchEl.placeholder = dict.searchPlaceholder;
@@ -955,6 +948,7 @@ function renderRankingToolbar() {
   $('presetSelect').innerHTML = dict.presets.map((label, idx) => (
     `<option value="${idx}"${idx === activePreset ? ' selected' : ''}>${esc(label)}</option>`
   )).join('') + `<option value="custom" disabled${activePreset === -1 ? ' selected' : ''}>${esc(dict.presetCustom)}</option>`;
+  $('weightSplit').classList.toggle('is-custom', activePreset === -1);
 
   // Source kind select with dataset counts
   $('kindSelectLabel').textContent = dict.kindSelectLabel;
@@ -980,9 +974,8 @@ function renderRankingToolbar() {
       `<option value="${esc(tp)}"${state.typeFilter === tp ? ' selected' : ''}>${esc(typeLabel(tp))} (${typeCounts[tp]})</option>`
     )).join('');
 
-  // Core feature filter chips
-  $('coreFilterLabel').textContent = dict.coreFilterLabel;
-  $('coreFilterChips').innerHTML = CORE_FILTERS.map(key => {
+  // Core feature filter chips (rendered both inline >=1240px and in popover <1240px)
+  const coreChipsHtml = CORE_FILTERS.map(key => {
     const active = state.coreFilters.includes(key);
     return `
       <button type="button" class="filter-chip" data-core-filter="${key}" aria-pressed="${active}" title="${esc(featureLabel(key))}">
@@ -991,8 +984,11 @@ function renderRankingToolbar() {
       </button>
     `;
   }).join('');
+  $('coreFilterChips').innerHTML = coreChipsHtml;
+  $('popoverCoreLabel').textContent = dict.popoverCoreLabel;
+  $('popoverCoreChips').innerHTML = coreChipsHtml;
 
-  // Extra feature filter chips (unscored)
+  // Extra feature filter chips (unscored, inside popover)
   $('extraFilterLabel').textContent = dict.extraFilterLabel;
   $('extraFilterChips').innerHTML = EXTRA_KEYS.map(key => {
     const active = state.extraFilters.includes(key);
@@ -1004,8 +1000,52 @@ function renderRankingToolbar() {
     `;
   }).join('');
 
+  // Popover button & badge
+  const isCompactViewport = window.innerWidth <= 1240;
+  const popoverActiveCount =
+    (state.kindFilter ? 1 : 0) +
+    (state.typeFilter ? 1 : 0) +
+    state.extraFilters.length +
+    (isCompactViewport ? state.coreFilters.length : 0);
+
+  $('filterBtnLabel').textContent = dict.filterBtn;
+  $('filterPopoverBtn').setAttribute('aria-expanded', String(state.filterPopoverOpen));
+  $('filterPopoverBtn').classList.toggle('has-active', popoverActiveCount > 0);
+  $('filterActiveCount').hidden = popoverActiveCount === 0;
+  $('filterActiveCount').textContent = String(popoverActiveCount);
+  $('filterPopover').hidden = !state.filterPopoverOpen;
+  $('popoverMatchCount').textContent = filteredCount === state.apps.length
+    ? dict.countAll(state.apps.length)
+    : dict.countFiltered(filteredCount, state.apps.length);
+  $('popoverResetBtn').textContent = dict.resetFilters;
+  $('popoverResetBtn').hidden = !hasActiveFilters();
+
+  // Active removable pills bar (only visible when popover filters are active, or core filters on compact viewport)
+  const pills = [];
+  if (isCompactViewport) {
+    for (const k of state.coreFilters) {
+      pills.push(`<button type="button" class="active-pill" data-core-filter="${k}">${esc(dict.coreFilterNames[k])} <span aria-hidden="true">×</span></button>`);
+    }
+  }
+  if (state.kindFilter) {
+    pills.push(`<button type="button" class="active-pill" data-clear-kind="1">${esc(kindLabel(state.kindFilter))} <span aria-hidden="true">×</span></button>`);
+  }
+  if (state.typeFilter) {
+    pills.push(`<button type="button" class="active-pill" data-clear-type="1">${esc(typeLabel(state.typeFilter))} <span aria-hidden="true">×</span></button>`);
+  }
+  for (const k of state.extraFilters) {
+    pills.push(`<button type="button" class="active-pill is-extra" data-extra-filter="${k}">${esc(dict.extraFilterShort[k])} <span aria-hidden="true">×</span></button>`);
+  }
+  $('activeFilterBar').hidden = pills.length === 0;
+  $('activeFilterPills').innerHTML = pills.join('');
   $('resetFiltersBtn').textContent = dict.resetFilters;
-  $('resetFiltersBtn').hidden = !hasActiveFilters();
+}
+
+function updateAsideRadarOnly(rankedAll) {
+  const rankedById = new Map(rankedAll.map(a => [a.id, a]));
+  const selectedApps = state.selectedIds.map(id => rankedById.get(id)).filter(Boolean);
+  const hoveredApp = state.hoveredId ? rankedById.get(state.hoveredId) || null : null;
+  $('asideRadar').innerHTML = renderRadarSvg(selectedApps, hoveredApp);
 }
 
 function renderRankingView(rankedAll) {
@@ -1014,16 +1054,12 @@ function renderRankingView(rankedAll) {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   state.page = Math.max(0, Math.min(state.page, totalPages - 1));
 
-  renderRankingToolbar();
+  renderRankingToolbar(filtered.length);
 
   $('listCountHeading').textContent = filtered.length === state.apps.length
     ? dict.countAll(state.apps.length)
     : dict.countFiltered(filtered.length, state.apps.length);
   $('rankScopeNote').textContent = dict.rankScopeNote(state.apps.length);
-  $('rankLegend').innerHTML = `
-    <span class="legend-item"><span class="swatch swatch-doc" aria-hidden="true"></span>${esc(dict.rankLegendDoc)}</span>
-    <span class="legend-item"><span class="swatch swatch-unk" aria-hidden="true"></span>${esc(dict.rankLegendUnk)}</span>
-  `;
 
   $('colRank').textContent = dict.cols.rank;
   $('colKeyboard').textContent = dict.cols.keyboard;
@@ -1045,32 +1081,41 @@ function renderRankingView(rankedAll) {
       const isSelected = selIdx >= 0;
       const colorStyle = isSelected ? ` style="--series-color:${seriesColor(selIdx)}"` : '';
       const extraCount = EXTRA_KEYS.filter(k => status(app, k) === 'yes').length;
-      const kindCls = app.kind === 'Kandidat' ? 'meta-tag is-candidate' : 'meta-tag';
       const pickAria = isSelected ? dict.removeCompareAria(app.name) : dict.addCompareAria(app.name);
+      const unkPct = Math.min(100 - app.score, Math.round((app.unknown / 18) * 100));
+
+      const metaParts = [];
+      if (app.kind === 'Kandidat') {
+        metaParts.push(`<span class="meta-tag is-candidate">${esc(kindLabel(app.kind))}</span>`);
+      } else {
+        metaParts.push(`<span>${esc(kindLabel(app.kind))}</span>`);
+      }
+      if (app.type !== 'general') {
+        metaParts.push(`<span class="kb-meta-dot" aria-hidden="true">·</span><span>${esc(typeLabel(app.type))}</span>`);
+      }
+      if (extraCount) {
+        metaParts.push(`<span class="kb-meta-dot" aria-hidden="true">·</span><span>${esc(dict.extraBadge(extraCount))}</span>`);
+      }
 
       return `
-        <div class="kb-row${isSelected ? ' is-selected' : ''}"${colorStyle}>
+        <div class="kb-row${isSelected ? ' is-selected' : ''}" data-row-id="${esc(app.id)}"${colorStyle}>
           <span class="kb-rank">#${app.rank}</span>
           <button type="button" class="kb-main-btn" data-detail="${esc(app.id)}" aria-label="${esc(dict.inspectAria(app.name))}">
             <span class="kb-name-line">
               ${isSelected ? seriesMarkerSvg(selIdx, 11) : ''}
               <span class="kb-name">${esc(app.name)}</span>
             </span>
-            <span class="kb-badges">
-              <span class="${kindCls}">${esc(kindLabel(app.kind))}</span>
-              <span class="meta-tag">${esc(typeLabel(app.type))}</span>
-              ${extraCount ? `<span class="meta-tag is-extra">${esc(dict.extraBadge(extraCount))}</span>` : ''}
-            </span>
+            <span class="kb-meta-line">${metaParts.join('')}</span>
           </button>
           <div class="kb-meter">
             <div class="score-bar" aria-hidden="true">
               <div class="score-fill" style="width:${app.score}%"></div>
+              ${unkPct > 0 ? `<div class="score-unk" style="width:${unkPct}%"></div>` : ''}
             </div>
             <div class="kb-evidence-meta">
               <span>${esc(dict.docOnly(app.y.length))}</span>
-              ${app.unknown > 0
-                ? `<span class="unk-pill" title="${esc(dict.statusLong.unknown)}">${esc(dict.unkPill(app.unknown))}</span>`
-                : `<span>${esc(dict.unkNone)}</span>`}
+              <span aria-hidden="true">·</span>
+              <span class="unk-text" title="${esc(dict.statusLong.unknown)}">${esc(app.unknown > 0 ? dict.unkPill(app.unknown) : dict.unkNone)}</span>
             </div>
           </div>
           <span class="kb-score">${app.score}</span>
@@ -1092,20 +1137,40 @@ function renderRankingView(rankedAll) {
   // Aside Radar Card
   const rankedById = new Map(rankedAll.map(a => [a.id, a]));
   const selectedApps = state.selectedIds.map(id => rankedById.get(id)).filter(Boolean);
+  const hoveredApp = state.hoveredId ? rankedById.get(state.hoveredId) || null : null;
 
   $('radarAsideHeading').textContent = dict.radarHeading;
   $('selectedCountBadge').textContent = dict.selectedOfMax(selectedApps.length);
   $('asideLegend').innerHTML = renderSeriesLegend(selectedApps);
-  $('asideRadar').innerHTML = renderRadarSvg(selectedApps);
-  $('asideEvidence').innerHTML = selectedApps.map((app, idx) => {
-    const exCount = EXTRA_KEYS.filter(k => status(app, k) === 'yes').length;
-    return `
-      <div class="evidence-row">
-        <span class="evidence-name">${seriesMarkerSvg(idx, 10)} ${esc(app.name)}</span>
-        <span class="evidence-stats">${esc(dict.evidenceLine(app.rank, app.score, app.y.length, app.unknown, exCount))}</span>
-      </div>
-    `;
-  }).join('');
+  $('asideRadar').innerHTML = renderRadarSvg(selectedApps, hoveredApp);
+  const ec = dict.evidenceCols;
+  $('asideEvidence').innerHTML = `
+    <div class="evidence-head" aria-hidden="true">
+      <span></span>
+      <span class="evidence-cols">
+        <span>${esc(ec.rank)}</span>
+        <span>${esc(ec.score)}</span>
+        <span>${esc(ec.doc)}</span>
+        <span>${esc(ec.unk)}</span>
+        <span>${esc(ec.extra)}</span>
+      </span>
+    </div>
+    ${selectedApps.map((app, idx) => {
+      const exCount = EXTRA_KEYS.filter(k => status(app, k) === 'yes').length;
+      return `
+        <div class="evidence-row">
+          <span class="evidence-name">${seriesMarkerSvg(idx, 10)} ${esc(app.name)}</span>
+          <span class="evidence-cols">
+            <span>#${app.rank}</span>
+            <span class="evidence-score">${app.score}/100</span>
+            <span>${app.y.length}/18</span>
+            <span>${app.unknown}</span>
+            <span>${exCount ? `+${exCount}` : '–'}</span>
+          </span>
+        </div>
+      `;
+    }).join('')}
+  `;
   $('asideNote').textContent = dict.asideNote;
   $('openCompareBtn').textContent = dict.openCompare;
 }
@@ -1153,6 +1218,9 @@ function renderCompareView(rankedAll) {
   tbody += matrixRow(dict.metaLabels.flags, app => esc(formatFlags(app)));
   tbody += matrixRow(dict.metaLabels.size, app => `<span class="mono">${esc(formatApkSize(app.size))}</span>`);
 
+  const activePresetIdx = matchingPresetIndex();
+  const activePresetLabel = activePresetIdx >= 0 ? dict.presets[activePresetIdx] : dict.presetCustom;
+
   $('view-compare').innerHTML = `
     <div class="compare-toolbar panel pad-sm">
       <div class="series-legend" style="margin-top:0">${renderSeriesLegend(selectedApps)}</div>
@@ -1163,6 +1231,8 @@ function renderCompareView(rankedAll) {
         </select>
         <button type="button" class="btn btn-sm" id="btnBigThree">${esc(dict.presetBigThree)}</button>
         <button type="button" class="btn btn-sm" id="btnTopFour">${esc(dict.presetTopFour)}</button>
+        <button type="button" class="btn btn-sm" id="compareWeightToggle" aria-expanded="${state.weightsOpen}" aria-controls="weightsPanel">${esc(dict.weightsBtn)} <span class="pill-mini">${esc(activePresetLabel)}</span></button>
+        <button type="button" class="btn btn-sm btn-primary" id="compareExportCsvBtn">${esc(dict.exportCsv)}</button>
       </div>
     </div>
 
@@ -1553,9 +1623,10 @@ function bindEvents() {
     });
   }
 
-  // Theme changes
-  $('themeSelect').addEventListener('change', e => {
-    state.theme = e.target.value;
+  // Theme cycle button (auto -> light -> dark)
+  $('themeToggleBtn').addEventListener('click', () => {
+    const order = ['auto', 'light', 'dark'];
+    state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
     saveSettings();
     renderAll();
   });
@@ -1566,7 +1637,63 @@ function bindEvents() {
   // Weights drawer toggle & equal button
   $('weightToggle').addEventListener('click', () => {
     state.weightsOpen = !state.weightsOpen;
+    state.filterPopoverOpen = false;
     renderStaticChrome();
+    if (state.loaded && state.tab === 'ranking') renderRankingToolbar(getFilteredRanked(getAllRanked()).length);
+  });
+
+  // Unified filter popover toggle, outside-click & Escape handling
+  $('filterPopoverBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    state.filterPopoverOpen = !state.filterPopoverOpen;
+    renderRankingToolbar(getFilteredRanked(getAllRanked()).length);
+  });
+
+  document.addEventListener('click', e => {
+    if (state.filterPopoverOpen && !$('filterPopoverWrap').contains(e.target)) {
+      state.filterPopoverOpen = false;
+      renderRankingToolbar(getFilteredRanked(getAllRanked()).length);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.filterPopoverOpen) {
+      state.filterPopoverOpen = false;
+      renderRankingToolbar(getFilteredRanked(getAllRanked()).length);
+      $('filterPopoverBtn').focus();
+    }
+  });
+
+  $('popoverResetBtn').addEventListener('click', resetFilters);
+
+  // Live row <-> radar hover/focus coupling
+  const rowsEl = $('rankingRows');
+  const setHover = id => {
+    if (state.hoveredId === id || !state.loaded) return;
+    state.hoveredId = id;
+    updateAsideRadarOnly(getAllRanked());
+  };
+  rowsEl.addEventListener('pointerover', e => {
+    const row = e.target.closest('.kb-row[data-row-id]');
+    setHover(row ? row.dataset.rowId : null);
+  });
+  rowsEl.addEventListener('pointerleave', () => setHover(null));
+  rowsEl.addEventListener('focusin', e => {
+    const row = e.target.closest('.kb-row[data-row-id]');
+    setHover(row ? row.dataset.rowId : null);
+  });
+  rowsEl.addEventListener('focusout', e => {
+    if (!rowsEl.contains(e.relatedTarget)) setHover(null);
+  });
+
+  // Keep popover badge & active pills synced across 1240px breakpoint
+  let lastCompact = window.innerWidth <= 1240;
+  window.addEventListener('resize', () => {
+    const nowCompact = window.innerWidth <= 1240;
+    if (nowCompact !== lastCompact && state.loaded && state.tab === 'ranking') {
+      lastCompact = nowCompact;
+      renderRankingToolbar(getFilteredRanked(getAllRanked()).length);
+    }
   });
 
   $('equalWeightsBtn').addEventListener('click', () => {
@@ -1598,7 +1725,6 @@ function bindEvents() {
     const valEl = $(`weightVal-${idx}`);
     if (valEl) valEl.textContent = `${state.weights[idx]}/10`;
     const activePreset = matchingPresetIndex();
-    $('weightPresetBadge').textContent = activePreset >= 0 ? t().presets[activePreset] : t().presetCustom;
     document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.setAttribute('aria-pressed', String(Number(btn.dataset.preset) === activePreset));
     });
@@ -1716,6 +1842,20 @@ function bindEvents() {
       return;
     }
 
+    if (btn.dataset.clearKind) {
+      state.kindFilter = '';
+      state.page = 0;
+      renderRankingView(getAllRanked());
+      return;
+    }
+
+    if (btn.dataset.clearType) {
+      state.typeFilter = '';
+      state.page = 0;
+      renderRankingView(getAllRanked());
+      return;
+    }
+
     if (btn.dataset.coreFilter) {
       const k = btn.dataset.coreFilter;
       state.coreFilters = state.coreFilters.includes(k)
@@ -1723,7 +1863,6 @@ function bindEvents() {
         : [...state.coreFilters, k];
       state.page = 0;
       renderRankingView(getAllRanked());
-      document.querySelector(`button[data-core-filter="${k}"]`)?.focus();
       return;
     }
 
@@ -1734,7 +1873,6 @@ function bindEvents() {
         : [...state.extraFilters, k];
       state.page = 0;
       renderRankingView(getAllRanked());
-      document.querySelector(`button[data-extra-filter="${k}"]`)?.focus();
       return;
     }
 
@@ -1773,6 +1911,17 @@ function bindEvents() {
       state.selectedIds = getAllRanked().slice(0, 4).map(a => a.id);
       saveSettings();
       renderAll();
+      return;
+    }
+
+    if (btn.id === 'compareWeightToggle') {
+      state.weightsOpen = !state.weightsOpen;
+      renderAll();
+      return;
+    }
+
+    if (btn.id === 'compareExportCsvBtn') {
+      exportCsv();
     }
   });
 }

@@ -17,17 +17,17 @@
     <div class="wrap header-inner">
       <div class="brand-cluster">
         <a class="home-link" href="/" id="homeLink">
-          <img class="plektra-mark" id="plektraLogo" src="/plektra/assets/logo-stable.svg" alt="" width="22" height="22">
+          <img class="plektra-mark" id="plektraLogo" src="/plektra/assets/logo-stable.svg" alt="" width="19" height="19">
           <span class="home-wordmark">pkb.rocks</span>
         </a>
         <span class="brand-sep" aria-hidden="true">/</span>
-        <span class="atlas-mark">
-          <svg class="atlas-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <h1 class="atlas-mark" id="pageHeading">
+          <svg class="atlas-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <rect x="2" y="5" width="20" height="14" rx="3"/>
             <path d="M6 10h2m3 0h2m3 0h2M6 13h2m3 0h2m3 0h2M8 16h8" stroke-linecap="round"/>
           </svg>
-          <span class="atlas-title" id="brandTitle">Keyboard Atlas</span>
-        </span>
+          <span class="atlas-title" id="brandTitle">Android Keyboard Atlas</span>
+        </h1>
       </div>
 
       <nav class="main-nav" id="mainNav" aria-label="Views">
@@ -44,49 +44,14 @@
           <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
         </div>
-        <label class="sr-only" for="themeSelect" id="themeLabel">Theme</label>
-        <select id="themeSelect" class="theme-select" aria-label="Theme">
-          <option value="auto" id="optThemeAuto">System</option>
-          <option value="light" id="optThemeLight">Light</option>
-          <option value="dark" id="optThemeDark">Dark</option>
-        </select>
+        <button type="button" class="theme-cycle-btn" id="themeToggleBtn" aria-label="Theme: System" title="Theme: System">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap main-content" tabindex="-1">
-    <section class="hero" aria-labelledby="pageHeading">
-      <div class="hero-copy">
-        <div class="hero-kicker" id="heroKicker">Android · Plektra Project · Updated 2026-12-14</div>
-        <h1 id="pageHeading">Android Keyboard Atlas</h1>
-        <p class="hero-sub" id="pageSubtitle">Documented feature breadth across 68 Android keyboards, 18 scored criteria, and 6 unscored extra features.</p>
-      </div>
-      <div class="hero-actions" id="heroActions">
-        <button type="button" class="btn" id="weightToggle" aria-expanded="false" aria-controls="weightsPanel">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-            <circle cx="9" cy="7" r="2.2" fill="currentColor"/>
-            <circle cx="15" cy="12" r="2.2" fill="currentColor"/>
-            <circle cx="11" cy="17" r="2.2" fill="currentColor"/>
-          </svg>
-          <span id="weightToggleLabel">Weights</span>
-          <span class="pill-mini" id="weightPresetBadge">Balanced</span>
-        </button>
-        <button type="button" class="btn btn-primary" id="exportCsvBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span id="exportCsvLabel">Export CSV</span>
-        </button>
-      </div>
-    </section>
-
-    <aside class="notice-banner" id="disclosureBanner" aria-label="Editorial disclosure">
-      <div class="notice-icon" aria-hidden="true">i</div>
-      <p class="notice-text" id="disclosureText"></p>
-      <button type="button" class="btn-link" data-tab="method" id="disclosureLink">Scope &amp; methodology</button>
-    </aside>
-
     <section class="panel weights-panel" id="weightsPanel" hidden aria-labelledby="weightsHeading">
       <div class="panel-head">
         <div>
@@ -95,7 +60,6 @@
         </div>
         <button type="button" class="btn btn-sm" id="equalWeightsBtn">Equal weights</button>
       </div>
-      <div class="preset-row" id="presetButtons" role="group" aria-label="Weight presets"></div>
       <div class="sliders-grid" id="slidersGrid"></div>
     </section>
 
@@ -104,56 +68,104 @@
     </div>
 
     <section id="view-ranking" class="view-section" hidden>
-      <div class="toolbar panel pad-sm" aria-label="Search and filters">
-        <div class="toolbar-row">
+      <div class="command-strip" aria-label="Search and filters">
+        <div class="command-row">
           <label class="search-field">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="7"/>
               <path d="m20 20-3.8-3.8" stroke-linecap="round"/>
             </svg>
-            <input id="searchInput" type="search" autocomplete="off" placeholder="Search keyboard, note, licence...">
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Search name, note, licence...">
             <button type="button" class="clear-input" id="clearSearchBtn" hidden aria-label="Clear search">×</button>
           </label>
 
-          <div class="filter-group">
-            <span class="filter-label" id="coreFilterLabel">Key criteria</span>
-            <div class="chip-set" id="coreFilterChips" role="group"></div>
+          <div class="inline-core-chips" id="coreFilterChips" role="group" aria-label="Quick filters"></div>
+
+          <div class="filter-popover-wrap" id="filterPopoverWrap">
+            <button type="button" class="btn btn-sm filter-trigger" id="filterPopoverBtn" aria-expanded="false" aria-controls="filterPopover">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 6h18M7 12h10M10 18h4" stroke-linecap="round"/>
+              </svg>
+              <span id="filterBtnLabel">Filters</span>
+              <span class="filter-badge" id="filterActiveCount" hidden>0</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+
+            <div class="filter-popover panel" id="filterPopover" hidden role="region" aria-label="Filters">
+              <div class="popover-section popover-core-mobile">
+                <div class="popover-label" id="popoverCoreLabel">Core filters</div>
+                <div class="chip-set" id="popoverCoreChips" role="group"></div>
+              </div>
+
+              <div class="popover-grid">
+                <div class="popover-section">
+                  <label class="popover-label" for="kindSelect" id="kindSelectLabel">Source</label>
+                  <select id="kindSelect" class="ctrl-select ctrl-select-full"></select>
+                </div>
+                <div class="popover-section">
+                  <label class="popover-label" for="typeSelect" id="typeSelectLabel">Type</label>
+                  <select id="typeSelect" class="ctrl-select ctrl-select-full"></select>
+                </div>
+              </div>
+
+              <div class="popover-section">
+                <div class="popover-label" id="extraFilterLabel">Extra features (unscored)</div>
+                <div class="chip-set" id="extraFilterChips" role="group"></div>
+              </div>
+
+              <div class="popover-foot">
+                <span class="small muted" id="popoverMatchCount">68 keyboards</span>
+                <button type="button" class="btn btn-ghost btn-xs" id="popoverResetBtn" hidden>Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="command-right">
+            <div class="weight-split" id="weightSplit">
+              <label class="sr-only" for="presetSelect" id="presetSelectLabel">Weight preset</label>
+              <select id="presetSelect" class="split-select"></select>
+              <button type="button" class="split-icon-btn" id="weightToggle" aria-expanded="false" aria-controls="weightsPanel" aria-label="Adjust category weights" title="Adjust category weights">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16"/>
+                  <circle cx="9" cy="7" r="2.2" fill="currentColor"/>
+                  <circle cx="15" cy="12" r="2.2" fill="currentColor"/>
+                  <circle cx="11" cy="17" r="2.2" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-sm csv-btn" id="exportCsvBtn" title="Export CSV">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="exportCsvLabel">CSV</span>
+            </button>
           </div>
         </div>
 
-        <div class="toolbar-row filter-chips-row">
-          <div class="select-group">
-            <label class="sr-only" for="presetSelect" id="presetSelectLabel">Weight preset</label>
-            <select id="presetSelect" class="ctrl-select"></select>
-
-            <label class="sr-only" for="kindSelect" id="kindSelectLabel">Source kind</label>
-            <select id="kindSelect" class="ctrl-select"></select>
-
-            <label class="sr-only" for="typeSelect" id="typeSelectLabel">Keyboard type</label>
-            <select id="typeSelect" class="ctrl-select"></select>
-          </div>
-          <div class="filter-group">
-            <span class="filter-label" id="extraFilterLabel">Extra features (unscored)</span>
-            <div class="chip-set" id="extraFilterChips" role="group"></div>
-          </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn" hidden>Reset filters</button>
+        <div class="active-filter-bar" id="activeFilterBar" hidden>
+          <div class="active-pills" id="activeFilterPills"></div>
+          <button type="button" class="btn btn-ghost btn-xs" id="resetFiltersBtn">Reset</button>
         </div>
       </div>
 
       <div class="ranking-layout">
         <section class="panel ranking-card" aria-labelledby="listCountHeading">
           <div class="panel-head ranking-head">
-            <div>
+            <div class="ranking-title-cluster">
               <h2 id="listCountHeading">68 keyboards</h2>
-              <p class="muted small" id="rankScopeNote"></p>
+              <span class="muted small rank-scope-inline" id="rankScopeNote"></span>
             </div>
-            <div class="rank-legend small muted" id="rankLegend"></div>
+            <div class="micro-disclaimer" id="disclosureBanner">
+              <span class="micro-disclaimer-text" id="disclosureText"></span>
+              <button type="button" class="micro-disclaimer-link" data-tab="method" id="disclosureLink">Methodology →</button>
+            </div>
           </div>
 
           <div class="list-header" aria-hidden="true">
             <span id="colRank">Rank</span>
             <span id="colKeyboard">Keyboard</span>
-            <span id="colCoverage">Documented &amp; Score</span>
+            <span id="colCoverage">Score &amp; evidence</span>
             <span class="num-col" id="colScore">/ 100</span>
             <span class="cmp-col" id="colCompare">Cmp</span>
           </div>

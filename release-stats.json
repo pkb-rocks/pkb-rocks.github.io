@@ -45,7 +45,7 @@
         }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 619966095,
@@ -98,7 +98,7 @@
         }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 623044335,
@@ -164,7 +164,7 @@
         }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 626154944,
@@ -236,7 +236,7 @@
         }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 631547206,
@@ -308,7 +308,7 @@
         }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 656979007,
@@ -320,7 +320,7 @@
             "asset_id": 656979987,
             "name": "Plektra-26.10-no-accessibility.apk",
             "created_at": "2026-10-19T17:46:45Z",
-            "download_count": 4463
+            "download_count": 4464
           }
         ]
       }
@@ -380,7 +380,7 @@
         }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 676298536,
@@ -452,7 +452,7 @@
         }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 752478284,
@@ -543,28 +543,53 @@
             }
           ]
         },
-        "72h": null
+        "72h": {
+          "due_at": "2026-12-16T21:44:36Z",
+          "captured_at": "2026-12-16T21:45:01Z",
+          "status": "captured",
+          "issues": [],
+          "assets": [
+            {
+              "asset_id": 876532939,
+              "name": "Plektra-26.12-nightly.13.201234Z-full.apk",
+              "created_at": "2026-12-13T21:42:38Z",
+              "download_count": 191
+            },
+            {
+              "asset_id": 876532944,
+              "name": "Plektra-26.12-nightly.13.201234Z-no-accessibility.apk",
+              "created_at": "2026-12-13T21:42:38Z",
+              "download_count": 26
+            },
+            {
+              "asset_id": 876532947,
+              "name": "Plektra-26.12-nightly.13.201234Z-fdroid.apk",
+              "created_at": "2026-12-13T21:42:38Z",
+              "download_count": 66
+            }
+          ]
+        }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 876532939,
             "name": "Plektra-26.12-nightly.13.201234Z-full.apk",
             "created_at": "2026-12-13T21:42:38Z",
-            "download_count": 164
+            "download_count": 191
           },
           {
             "asset_id": 876532944,
             "name": "Plektra-26.12-nightly.13.201234Z-no-accessibility.apk",
             "created_at": "2026-12-13T21:42:38Z",
-            "download_count": 25
+            "download_count": 26
           },
           {
             "asset_id": 876532947,
             "name": "Plektra-26.12-nightly.13.201234Z-fdroid.apk",
             "created_at": "2026-12-13T21:42:38Z",
-            "download_count": 56
+            "download_count": 66
           }
         ]
       }
@@ -609,35 +634,60 @@
             }
           ]
         },
-        "72h": null
+        "72h": {
+          "due_at": "2026-12-16T21:44:37Z",
+          "captured_at": "2026-12-16T21:45:01Z",
+          "status": "captured",
+          "issues": [],
+          "assets": [
+            {
+              "asset_id": 876528024,
+              "name": "Plektra-26.12-full.apk",
+              "created_at": "2026-12-13T21:41:09Z",
+              "download_count": 445
+            },
+            {
+              "asset_id": 876528952,
+              "name": "Plektra-26.12-no-accessibility.apk",
+              "created_at": "2026-12-13T21:41:24Z",
+              "download_count": 143
+            },
+            {
+              "asset_id": 876529675,
+              "name": "Plektra-26.12-fdroid.apk",
+              "created_at": "2026-12-13T21:41:38Z",
+              "download_count": 318
+            }
+          ]
+        }
       },
       "current": {
-        "captured_at": "2026-12-16T03:17:01Z",
+        "captured_at": "2026-12-16T21:45:01Z",
         "assets": [
           {
             "asset_id": 876528024,
             "name": "Plektra-26.12-full.apk",
             "created_at": "2026-12-13T21:41:09Z",
-            "download_count": 406
+            "download_count": 445
           },
           {
             "asset_id": 876528952,
             "name": "Plektra-26.12-no-accessibility.apk",
             "created_at": "2026-12-13T21:41:24Z",
-            "download_count": 119
+            "download_count": 143
           },
           {
             "asset_id": 876529675,
             "name": "Plektra-26.12-fdroid.apk",
             "created_at": "2026-12-13T21:41:38Z",
-            "download_count": 290
+            "download_count": 318
           }
         ]
       }
     }
   ],
-  "last_checked_at": "2026-12-16T03:17:01Z",
-  "next_measurement_at": "2026-12-16T21:44:36Z",
-  "next_collection_at": "2026-12-16T03:22:00Z",
-  "next_publication_at": "2026-12-16T21:44:36Z"
+  "last_checked_at": "2026-12-16T21:45:01Z",
+  "next_measurement_at": null,
+  "next_collection_at": "2026-12-16T21:50:00Z",
+  "next_publication_at": "2026-12-17T03:17:00Z"
 }

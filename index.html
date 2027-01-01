@@ -18,7 +18,7 @@
         const fromUrl = new URLSearchParams(location.search).get("channel");
         let saved = null;
         try { saved = localStorage.getItem("plektra-channel"); } catch {}
-        const channel = [fromUrl, saved].find((c) => c === "stable" || c === "nightly") ?? "stable";
+        const channel = [fromUrl, location.hash === "#google-play" ? "stable" : saved].find((c) => c === "stable" || c === "nightly") ?? "stable";
         document.documentElement.dataset.channel = channel;
         // Reveal animations only with motion allowed; content stays visible if the module never runs.
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -68,7 +68,7 @@
         transition: background-color .35s ease, color .35s ease;
       }
       a { color: inherit; }
-      a:focus-visible, button:focus-visible {
+      a:focus-visible, button:focus-visible, summary:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 3px;
         border-radius: 6px;
@@ -142,7 +142,7 @@
         transform: scaleX(var(--progress, 0));
         opacity: .55;
       }
-      section, .chapter { scroll-margin-top: 124px; }
+      section, .chapter { scroll-margin-top: var(--sticky-offset, 132px); }
       .switch {
         display: inline-flex;
         padding: 3px;
@@ -247,13 +247,177 @@
       .channel .links a { color: var(--accent-text); text-underline-offset: 4px; }
       .channel .planned { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--surface); color: var(--muted); font-size: .95rem; }
       .distribution { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 24px; margin-top: 36px; }
-      .distribution a { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-block: 1px solid var(--line); text-decoration: none; }
+      .distribution a,
+      .distribution .distribution-item { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-block: 1px solid var(--line); text-decoration: none; }
       .distribution a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+      .distribution .is-planned { opacity: .68; cursor: default; }
       .distribution img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
       .distribution img.fdroid { width: 90px; }
       .distribution strong, .distribution small { display: block; }
       .distribution small { color: var(--muted); margin-top: 3px; }
       .variant-note { margin: 28px 0 0; max-width: 80ch; color: var(--muted); font-size: .95rem; }
+
+      /* Google Play early access */
+      .play-access {
+        margin-top: 56px;
+        padding: 36px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        scroll-margin-top: var(--sticky-offset, 132px);
+        transition: background-color .35s ease, border-color .35s ease;
+      }
+      @media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+        .play-access { scroll-margin-top: var(--sticky-offset, 88px); }
+      }
+      .play-access [hidden] { display: none; }
+      .play-access .btn { padding: 10px 20px; line-height: 1.3; text-align: center; }
+      .play-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px 28px;
+      }
+      .play-brand { display: flex; align-items: flex-start; gap: 16px; max-width: 58ch; }
+      .play-brand img { width: 40px; height: 40px; flex-shrink: 0; margin-top: 2px; }
+      .play-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+      .play-heading-row h3 { font-size: 2rem; line-height: 1.05; }
+      .play-channel-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--accent-text);
+        font: 600 .8rem/1.2 var(--mono);
+        letter-spacing: .02em;
+        text-transform: uppercase;
+      }
+      .play-lead { margin: 8px 0 0; color: var(--muted); font-size: .98rem; }
+      .play-channel-tools { display: grid; justify-items: end; gap: 8px; }
+      .play-direct { margin: 0; font-size: .85rem; color: var(--muted); }
+      .play-direct a { color: var(--accent-text); text-underline-offset: 3px; }
+      .play-pending {
+        margin-top: 28px;
+        padding: 24px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .play-pending-title { margin: 0 0 8px; font-weight: 600; font-size: 1.08rem; color: var(--text); }
+      .play-pending p { margin: 0; color: var(--muted); max-width: 66ch; }
+      .play-pending p + p { margin-top: 8px; }
+      .play-pending-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      .play-invite { margin-top: 28px; display: grid; gap: 20px; }
+      .play-invite-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(240px, .75fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .play-steps { display: grid; gap: 16px; }
+      .play-step {
+        padding: 22px 24px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .play-step-primary { border-color: color-mix(in srgb, var(--accent) 42%, var(--line)); }
+      .play-step-head { display: flex; align-items: flex-start; gap: 14px; }
+      .play-step-num {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+        margin-top: 1px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent-text);
+        font: 600 .85rem/1 var(--mono);
+      }
+      .play-step-primary .play-step-num {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+      }
+      .play-step h4 { margin: 0 0 6px; font: 600 1.06rem/1.3 var(--sans); }
+      .play-step p { margin: 0; color: var(--muted); font-size: .95rem; }
+      .play-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; padding-left: 42px; }
+      .play-pledge {
+        margin: 0;
+        padding: 16px 20px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: .93rem;
+        color: var(--muted);
+      }
+      .play-pledge strong { color: var(--text); }
+      .play-pledge a { color: var(--accent-text); text-underline-offset: 3px; }
+      .play-qr-card {
+        padding: 24px 20px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        text-align: center;
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+      }
+      .play-qr-card:has([data-play-qr][hidden]) { display: none; }
+      .play-qr-frame {
+        display: inline-flex;
+        padding: 14px;
+        border-radius: 14px;
+        background: #ffffff;
+        border: 1px solid rgb(0 0 0 / .08);
+      }
+      .play-qr-frame img { width: 180px; height: 180px; }
+      .play-qr-title { margin: 0; font-weight: 600; font-size: .98rem; color: var(--text); }
+      .play-qr-caption { margin: 0; font-size: .88rem; color: var(--muted); max-width: 28ch; }
+      .play-help {
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        overflow: hidden;
+      }
+      .play-help summary {
+        padding: 16px 20px;
+        font-weight: 500;
+        font-size: .96rem;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .play-help summary::-webkit-details-marker { display: none; }
+      .play-help summary::after {
+        content: "+";
+        font: 500 1.2rem/1 var(--mono);
+        color: var(--accent-text);
+        flex-shrink: 0;
+      }
+      .play-help[open] summary::after { content: "\2212"; }
+      .play-help-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 24px;
+        margin: 0;
+        padding: 18px 20px 20px;
+        border-top: 1px solid var(--line);
+      }
+      .play-help-list dt { font-weight: 600; font-size: .93rem; color: var(--text); margin-bottom: 4px; }
+      .play-help-list dd { margin: 0; font-size: .9rem; color: var(--muted); }
+      .play-help-list code { font: 500 .84rem var(--mono); color: var(--text); overflow-wrap: anywhere; }
+      @media (hover: none) and (pointer: coarse) {
+        .play-qr-card { display: none; }
+      }
 
       .both { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; margin-top: 88px; }
       .both h3 { font-size: 2.4rem; line-height: 1.05; }
@@ -396,6 +560,8 @@
         .section-head, .chapter, .both, footer .wrap { grid-template-columns: 1fr; gap: 28px; }
         .chapter-title { position: static; }
         .channels { grid-template-columns: 1fr; }
+        .play-invite-grid, .play-help-list { grid-template-columns: 1fr; }
+        .play-channel-tools { justify-items: start; }
       }
       @media (max-width: 640px) {
         .top > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding-block: 10px; width: calc(100% - 32px); margin-inline: 16px; }
@@ -404,10 +570,15 @@
         .gh-link { grid-column: 2; grid-row: 1; justify-self: end; margin: 0; }
         .support-link { grid-column: 1; grid-row: 2; min-width: 0; margin: 0; }
         .support-link img { width: 100%; max-width: 180px; }
-        .switch { grid-column: 2; grid-row: 2; }
+        .top .switch { grid-column: 2; grid-row: 2; }
+        section, .chapter, .play-access { scroll-margin-top: var(--sticky-offset, 176px); }
         .grid, .both-cases, .devices { grid-template-columns: 1fr; }
         .devices div:nth-child(even), .devices div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 26px; }
         .channel { padding: 26px; }
+        .play-access { padding: 22px; }
+        .play-step, .play-pending { padding: 18px; }
+        .play-actions { padding-left: 0; }
+        .play-actions .btn, .play-pending-actions .btn { width: 100%; justify-content: center; }
         section { padding: 76px 0; }
         .hero { padding-top: 56px; }
       }
@@ -469,6 +640,7 @@
             <li class="sub"><a href="#text">Text and tools</a></li>
             <li class="sub"><a href="#look">Look and layout</a></li>
             <li><a href="#download">Download</a></li>
+            <li class="sub"><a href="#google-play">Google Play</a></li>
             <li><a href="#devices">Devices</a></li>
             <li><a href="#build">Build</a></li>
           </ol>
@@ -481,7 +653,7 @@
       <div class="wrap hero" id="plektra">
         <div class="hero-text" data-reveal-group data-stagger>
           <h1 data-reveal>Advanced (hardware) keyboard control on Android</h1>
-          <p class="lede" data-reveal>Free software under GPLv3, with source code you can inspect, modify and share.</p>
+          <p class="lede" data-reveal>The open-source Android keyboard formerly known as Pastiera – free software under GPLv3 you can inspect, modify and share.</p>
           <div class="actions" data-reveal>
             <a class="dl stable pending" data-dl="stable" role="link" aria-disabled="true">
               <span class="tile"><small>Stable</small><strong data-dl-tile>26.10</strong></span>
@@ -647,7 +819,7 @@
                 <div class="links">
                   <a href="/plektra/download/stable/?variant=full" data-apk-variant="full">Full APK for Clicks launcher buttons</a>
                   <a href="/plektra/download/stable/?to=notes">Release notes</a>
-                  <a href="/plektra/download/stable/?to=checksums">SHA256SUMS</a>
+                  <a href="/plektra/download/stable/?to=checksums" data-checksums hidden>SHA256SUMS</a>
                 </div>
               </div>
             </article>
@@ -666,24 +838,24 @@
                 <div class="links">
                   <a href="/plektra/download/nightly/?variant=no-accessibility" data-apk-variant="no-accessibility">APK without accessibility service</a>
                   <a href="/plektra/download/nightly/?to=notes">Release notes</a>
-                  <a href="/plektra/download/nightly/?to=checksums">SHA256SUMS</a>
+                  <a href="/plektra/download/nightly/?to=checksums" data-checksums hidden>SHA256SUMS</a>
                 </div>
               </div>
             </article>
           </div>
 
           <div class="distribution" aria-label="App stores and updates" data-reveal>
-            <a href="https://pkb.rocks/fdroid/nightly/repo">
-              <img class="fdroid" src="/plektra/assets/distribution/fdroid.svg" alt="" width="90" height="36">
-              <span><strong>F-Droid Nightly</strong><small>Our repository<br>Available soon</small></span>
-            </a>
             <a href="https://f-droid.org/packages/rocks.pkb.plektra/">
               <img class="fdroid" src="/plektra/assets/distribution/fdroid.svg" alt="" width="90" height="36">
-              <span><strong>F-Droid</strong><small>Main repository<br>Available soon</small></span>
+              <span><strong>F-Droid</strong><small>Main repository<br>Available now</small></span>
             </a>
-            <a href="https://play.google.com/store/apps/details?id=rocks.pkb.plektra.unsovereign">
+            <div class="distribution-item is-planned" aria-disabled="true">
+              <img class="fdroid" src="/plektra/assets/distribution/fdroid.svg" alt="" width="90" height="36">
+              <span><strong>F-Droid Nightly</strong><small>Separate Nightly repo<br>Not yet live</small></span>
+            </div>
+            <a href="#google-play">
               <img src="/plektra/assets/distribution/google-play.png" alt="" width="36" height="36">
-              <span><strong>Google Play</strong><small>Available soon</small></span>
+              <span><strong>Google Play</strong><small>Closed testing<br>Status &amp; access</small></span>
             </a>
             <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22rocks.pkb.plektra.nightly%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fpkb-rocks%2Fplektra%2Freleases%22%2C%22author%22%3A%22pkb-rocks%22%2C%22name%22%3A%22Plektra%20Nightly%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22nightly%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22-full%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D">
               <img src="/plektra/assets/distribution/obtainium.svg" alt="" width="36" height="36">
@@ -692,6 +864,104 @@
           </div>
 
           <p class="variant-note" data-reveal>The recommended Stable download includes the regular keyboard features and TalkBack support, without the additional Clicks accessibility service. Choose the Full APK if you need Clicks launcher-button remapping. You can install either variant over the other and keep your settings and data. <a href="https://github.com/pkb-rocks/plektra/blob/main/docs/getting-started.md">Installation guide</a> and <a href="https://github.com/pkb-rocks/plektra/releases">all releases</a>.</p>
+
+          <div id="google-play" class="play-access" aria-labelledby="google-play-heading">
+            <div class="play-head">
+              <div class="play-brand">
+                <img src="/plektra/assets/distribution/google-play.png" alt="" width="40" height="40">
+                <div>
+                  <div class="play-heading-row">
+                    <h3 id="google-play-heading">Google Play</h3>
+                    <span class="play-channel-badge" data-play-channel>Stable</span>
+                  </div>
+                  <p class="play-lead">Plektra (formerly Pastiera) in Google Play closed testing for Stable and Nightly. Switch channels to check status or entry details.</p>
+                </div>
+              </div>
+              <div class="play-channel-tools">
+                <div class="switch" role="group" aria-label="Google Play channel">
+                  <button type="button" data-set-channel="stable" aria-pressed="true">Stable</button>
+                  <button type="button" data-set-channel="nightly" aria-pressed="false">Nightly</button>
+                </div>
+                <p class="play-direct">Direct links: <a href="/?channel=stable#google-play">Stable</a> <span aria-hidden="true">·</span> <a href="/?channel=nightly#google-play">Nightly</a></p>
+              </div>
+            </div>
+
+            <div class="play-pending" data-play-pending>
+              <p class="play-pending-title">Google Play access is currently being prepared.</p>
+              <p>Plektra’s Stable and Nightly editions on Google Play are in closed testing while public opt-in access is being set up. No release date on Google Play is promised before approval.</p>
+              <div class="play-pending-actions">
+                <a class="btn primary" href="#download">Download APK from GitHub</a>
+                <a class="btn" href="https://f-droid.org/packages/rocks.pkb.plektra/">Install Stable on F-Droid</a>
+              </div>
+            </div>
+
+            <div class="play-invite" data-play-invite hidden>
+              <div class="play-invite-grid">
+                <div class="play-steps">
+                  <div class="play-step" data-play-group-step>
+                    <div class="play-step-head">
+                      <span class="play-step-num" aria-hidden="true">1</span>
+                      <div>
+                        <h4>Unlock access via Google Group</h4>
+                        <p>New to Plektra on Google Play? Join the <strong>Plektra Early Access</strong> group once using the same Google account as your Android phone. Google sends one automatic membership notice when existing Play testers are added to the group; no mailing-list posts follow. Already eligible or invited? Skip straight to step 2.</p>
+                      </div>
+                    </div>
+                    <div class="play-actions">
+                      <a class="btn" data-play-group>Join Plektra Early Access group</a>
+                    </div>
+                  </div>
+
+                  <div class="play-step play-step-primary" data-play-optin-step>
+                    <div class="play-step-head">
+                      <span class="play-step-num" aria-hidden="true">2</span>
+                      <div>
+                        <h4>Become a <span data-play-channel>Stable</span> tester &amp; install</h4>
+                        <p>Open Google Play’s testing page with the same Google account and select <strong>Become a tester</strong>. The confirmation page (“You are a tester”) links directly to the Play Store download – no need to return here.</p>
+                      </div>
+                    </div>
+                    <div class="play-actions">
+                      <a class="btn primary" data-play-optin>Become a tester</a>
+                      <a class="btn" data-play-store>Open Play Store (existing testers)</a>
+                    </div>
+                  </div>
+
+                  <p class="play-pledge">
+                    <strong>Help bring Plektra to everyone on Google Play:</strong> closed testing requires testers to stay opted in for at least 14 consecutive days. Please use Plektra day to day and share feedback or bugs on <a href="https://github.com/pkb-rocks/plektra/issues">GitHub</a>.
+                  </p>
+                </div>
+
+                <aside class="play-qr-card" aria-label="Phone QR code">
+                  <div class="play-qr-frame">
+                    <img data-play-qr alt="QR code to open the Google Play early access link on your phone" width="180" height="180" decoding="async">
+                  </div>
+                  <p class="play-qr-title">Continue on your phone</p>
+                  <p class="play-qr-caption">Scan with your Android camera to open this entry directly with your device’s Google account.</p>
+                </aside>
+              </div>
+
+              <details class="play-help">
+                <summary>Help with Google accounts, “App not available”, or delays</summary>
+                <dl class="play-help-list">
+                  <div>
+                    <dt>Use the same Google account</dt>
+                    <dd>Join the Google Group and open the opt-in page with the exact Google account signed into the Play Store app on your phone. If your browser defaults to a different account, switch accounts in the top-right corner of the Google page or use a separate browser profile.</dd>
+                  </div>
+                  <div>
+                    <dt>Seeing “App not available”?</dt>
+                    <dd>This usually means the active browser account has not joined the Early Access group yet, or differs from your Play Store account. Complete step 1 under the right account, wait a minute, then open step 2 again.</dd>
+                  </div>
+                  <div>
+                    <dt>Short waiting times after joining</dt>
+                    <dd>Google Play can take a few minutes to sync group membership or test opt-in to your device. If the Play Store app still shows unavailable, close and reopen it and retry shortly.</dd>
+                  </div>
+                  <div>
+                    <dt>Parallel install &amp; transferring settings</dt>
+                    <dd>Google Play editions use separate app IDs (<code>rocks.pkb.plektra.unsovereign</code> and <code>rocks.pkb.plektra.unsovereign.nightly</code>), so they install alongside direct GitHub or F-Droid builds. To copy settings over, export a backup ZIP in Plektra’s Advanced settings and import it into the Google Play app.</dd>
+                  </div>
+                </dl>
+              </details>
+            </div>
+          </div>
 
           <div class="both" data-reveal>
             <div>
@@ -778,6 +1048,7 @@
         <ul>
           <li><a href="https://github.com/pkb-rocks/plektra">GitHub</a></li>
           <li><a href="https://github.com/pkb-rocks/plektra/blob/main/SECURITY.md">Security</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
           <li><a href="https://opencollective.com/plektra">Open Collective</a></li>
           <li><a href="https://pzauner.de/Notes/.hidden/Impressum.pdf">Imprint</a></li>
           <li><a href="/keyboards/">Keyboard comparison</a></li>
@@ -799,7 +1070,7 @@
     <script type="module" src="/release-statistics.mjs?v=558345d05015"></script>
     <script type="module" src="/plektra/assets/star-history.js?v=5a46d8a0ec81"></script>
     <script type="module">
-      import { findAsset, formatDate, latestRelease, versionOf } from "/plektra/assets/releases.js";
+      import { findAsset, findChecksums, formatDate, latestRelease, versionOf } from "/plektra/assets/releases.js";
 
       const root = document.documentElement;
       const shots = [...document.querySelectorAll("img[data-shot]")];
@@ -860,12 +1131,20 @@
         for (const link of card.querySelectorAll("[data-apk-variant]")) {
           link.hidden = !findAsset(release, link.dataset.apkVariant);
         }
+        for (const link of card.querySelectorAll("[data-checksums]")) {
+          link.hidden = !findChecksums(release);
+        }
       }
 
       function applyChannel(channel, save) {
         root.dataset.channel = channel;
         if (save) {
           try { localStorage.setItem("plektra-channel", channel); } catch {}
+          const url = new URL(location.href);
+          if (url.searchParams.has("channel") || url.hash === "#google-play") {
+            url.searchParams.set("channel", channel);
+            history.replaceState(history.state, "", url);
+          }
         }
         for (const button of document.querySelectorAll("[data-set-channel]")) {
           button.setAttribute("aria-pressed", String(button.dataset.setChannel === channel));
@@ -916,6 +1195,32 @@
 
       import("/plektra/assets/contents.js?v=b28b797e09c7");
 
+      // Keep anchor scroll margin synced with the actual sticky header height.
+      const topHeader = document.querySelector("header.top");
+      if (topHeader) {
+        let userScrolled = false;
+        const markScrolled = () => { userScrolled = true; };
+        for (const eventName of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+          addEventListener(eventName, markScrolled, { passive: true, once: true });
+        }
+        const syncStickyOffset = () => {
+          const headerHeight = Math.ceil(topHeader.getBoundingClientRect().height);
+          root.style.setProperty("--sticky-offset", `${headerHeight + 16}px`);
+          if (!userScrolled && location.hash) {
+            const target = document.getElementById(location.hash.slice(1));
+            if (target) {
+              const top = target.getBoundingClientRect().top;
+              if (top >= -200 && top < headerHeight + 8) {
+                target.scrollIntoView({ behavior: "instant", block: "start" });
+              }
+            }
+          }
+        };
+        syncStickyOffset();
+        new ResizeObserver(syncStickyOffset).observe(topHeader);
+        document.fonts?.ready?.then(syncStickyOffset);
+      }
+
       // Screenshot viewer.
       const viewer = document.querySelector("[data-viewer]");
       const viewerImg = document.querySelector("[data-viewer-img]");
@@ -953,5 +1258,6 @@
         } catch {}
       });
     </script>
+    <script type="module" src="/play-access.mjs"></script>
   </body>
 </html>

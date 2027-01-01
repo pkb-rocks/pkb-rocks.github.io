@@ -7,6 +7,9 @@ on:
       - 'scripts/**'
       - 'ops/fedora/**'
       - 'release-statistics.mjs'
+      - 'play-*.mjs'
+      - 'play-status-v1.json'
+      - 'plektra/assets/play-*.svg'
       - 'plektra/assets/download.js'
       - '.github/workflows/release-stats.yml'
   pull_request:
@@ -14,6 +17,9 @@ on:
       - 'scripts/**'
       - 'ops/fedora/**'
       - 'release-statistics.mjs'
+      - 'play-*.mjs'
+      - 'play-status-v1.json'
+      - 'plektra/assets/play-*.svg'
       - 'plektra/assets/download.js'
       - '.github/workflows/release-stats.yml'
   workflow_dispatch:
@@ -32,6 +38,7 @@ jobs:
           python3 -m unittest discover -s scripts/tests -p 'test_*.py'
           node scripts/tests/test-release-statistics.mjs
           node scripts/tests/test-download.mjs
+          node scripts/tests/test-play-access.mjs
           python3 -m py_compile scripts/run-release-stats.py scripts/piv_bot.py scripts/stats_schedule.py
       - name: Validate systemd units
         run: systemd-analyze --user verify ops/fedora/plektra-stats.service ops/fedora/plektra-stats.timer

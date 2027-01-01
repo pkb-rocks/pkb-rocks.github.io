@@ -39,7 +39,7 @@
   <body>
     <p><a href="/">← PKB.rocks</a></p>
     <h1>Plektra Privacy Policy</h1>
-    <p class="meta">Applies to Plektra Stable (<code>rocks.pkb.plektra</code>, <code>rocks.pkb.plektra.unsovereign</code>) and Plektra Nightly (<code>rocks.pkb.plektra.nightly</code>, <code>rocks.pkb.plektra.unsovereign.nightly</code>) · Last updated: December 13, 2026</p>
+    <p class="meta">Applies to Plektra Stable (<code>rocks.pkb.plektra</code>, <code>rocks.pkb.plektra.unsovereign</code>) and Plektra Nightly (<code>rocks.pkb.plektra.nightly</code>, <code>rocks.pkb.plektra.unsovereign.nightly</code>) · Last updated: January 1, 2027</p>
 
     <h2>Summary</h2>
     <p>Plektra is a free, open-source (GPLv3) Android keyboard for phones with physical keyboards. Everything you type stays strictly on your device. Plektra never transmits your everyday typing, and contains no advertising, no analytics SDKs, and no third-party tracking.</p>
@@ -48,7 +48,7 @@
     <ul>
       <li>Text input, auto-correction, next-word predictions, personal dictionary learning, clipboard history, and snippets are processed and stored strictly locally on your device.</li>
       <li>Plektra never transmits what you type in other apps to PKB.rocks or any third party.</li>
-      <li>The only typing-related data that can ever leave your device are Monkeytype-style typing-practice benchmarks you explicitly choose to share (see Section 5) and diagnostic logs you manually record inside Plektra's own test field and actively export or share yourself (see Section 6).</li>
+      <li>The only typing-related data that can ever leave your device are Monkeytype-style typing-practice benchmarks you explicitly choose to share (see Section 5) and diagnostic logs you manually record inside Plektra’s own test field and actively export or share yourself (see Section 7).</li>
     </ul>
 
     <h2>2. Optional Downloads (Language Models &amp; Dictionaries)</h2>
@@ -77,13 +77,22 @@
       <li>Each session is end-to-end encrypted on your device before upload to <code>plektra.pkb.rocks</code>. The server stores encrypted payloads only, does not retain IP addresses, and is open source (AGPL) at <a href="https://github.com/pkb-rocks/plektra-datadrop">github.com/pkb-rocks/plektra-datadrop</a>.</li>
     </ul>
 
-    <h2>6. Diagnostics &amp; Backups</h2>
+    <h2 id="play-status">6. Temporary Early-Access Status Check (Direct GitHub Builds Only)</h2>
     <ul>
-      <li>Diagnostic event logs are only recorded when you manually start a recording inside Plektra's dedicated test field. They stay on your device unless you actively choose to export or share them.</li>
+      <li>Direct GitHub APK builds of Plektra Stable (<code>rocks.pkb.plektra</code>) and Plektra Nightly (<code>rocks.pkb.plektra.nightly</code>) perform an anonymous HTTPS check against a static, versioned status file at <code>https://pkb.rocks/play-status-v1.json</code> to determine whether the temporary Google Play early-access notice is still active for your channel.</li>
+      <li>F-Droid installations (including builds installed through F-Droid) and Google Play editions (<code>rocks.pkb.plektra.unsovereign</code>, <code>rocks.pkb.plektra.unsovereign.nightly</code>) never perform this status check and never schedule related background work or notifications.</li>
+      <li>The request contains no device identifiers, account details, usage statistics, or tracking parameters. Standard HTTPS transport data (such as IP address) is processed solely by the static hosting infrastructure serving <code>pkb.rocks</code> (GitHub Pages) to deliver the file and is not collected or stored by Plektra.</li>
+      <li>The static file only toggles per-channel availability; it does not deliver remote text, advertisements, or arbitrary destination URLs. All notice text and links are built into the app.</li>
+      <li>Checks run at most every 12 hours (and before displaying a scheduled reminder) and stop permanently once the campaign is turned off, after at most 21 days from the update, or immediately if you dismiss the notice. Once stopped or dismissed, all related background jobs are cancelled and no further requests are sent.</li>
+    </ul>
+
+    <h2>7. Diagnostics &amp; Backups</h2>
+    <ul>
+      <li>Diagnostic event logs are only recorded when you manually start a recording inside Plektra’s dedicated test field. They stay on your device unless you actively choose to export or share them.</li>
       <li>Settings backups are created only on your explicit request and remain local on your device.</li>
     </ul>
 
-    <h2>7. Open Source &amp; Contact</h2>
+    <h2>8. Open Source &amp; Contact</h2>
     <ul>
       <li><strong>License:</strong> GNU General Public License v3.0 (GPLv3)</li>
       <li><strong>Source code:</strong> <a href="https://github.com/pkb-rocks/plektra">https://github.com/pkb-rocks/plektra</a></li>

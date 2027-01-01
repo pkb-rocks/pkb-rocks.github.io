@@ -1,5 +1,5 @@
 // Permanent channel links resolve to GitHub APKs, release notes or checksums.
-import { CHANNELS, findAsset, findChecksums, latestRelease } from "./releases.js";
+import { CHANNELS, findAsset, findChecksums, latestRelease } from "./releases.js?v=8bc50ba552e1";
 
 const channel = document.documentElement.dataset.channel;
 const params = new URLSearchParams(location.search);

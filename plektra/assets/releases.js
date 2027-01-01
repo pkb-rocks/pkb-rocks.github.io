@@ -23,21 +23,32 @@ export const VARIANTS = {
   "no-accessibility": "-no-accessibility.apk",
 };
 
-let cached;
+// Share each request across both cards. Busy Nightly periods can push
+// the most recent Stable release onto a later page.
+const pages = new Map();
+const pageSize = 50;
 
-export function fetchReleases() {
-  cached ??= fetch(`https://api.github.com/repos/${REPO}/releases?per_page=50`, {
-    headers: { Accept: "application/vnd.github+json" },
-  }).then((response) => {
-    if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-    return response.json();
-  });
-  return cached;
+function releasePage(page) {
+  if (!pages.has(page)) {
+    const url = new URL(`https://api.github.com/repos/${REPO}/releases`);
+    url.searchParams.set("per_page", pageSize);
+    if (page > 1) url.searchParams.set("page", page);
+    pages.set(page, fetch(url, {
+      headers: { Accept: "application/vnd.github+json" },
+    }).then(response => {
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      return response.json();
+    }));
+  }
+  return pages.get(page);
 }
 
 export async function latestRelease(channel) {
-  const releases = await fetchReleases();
-  return releases.find((release) => !release.draft && CHANNELS[channel].matches(release)) ?? null;
+  for (let page = 1; ; page++) {
+    const releases = await releasePage(page);
+    const match = releases.find(release => !release.draft && CHANNELS[channel].matches(release));
+    if (match || releases.length < pageSize) return match ?? null;
+  }
 }
 
 export function findAsset(release, variant = "full") {

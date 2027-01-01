@@ -244,8 +244,13 @@
       .channel dt { color: var(--muted); }
       .channel dd { margin: 0; font: 500 .9rem var(--mono); overflow-wrap: anywhere; }
       .channel .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font-size: .95rem; }
+      .channel [hidden], .channel .btn[hidden] { display: none; }
       .channel .links a { color: var(--accent-text); text-underline-offset: 4px; }
-      .channel .planned { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--surface); color: var(--muted); font-size: .95rem; }
+      .channel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .channel-actions .btn { padding: 10px 20px; line-height: 1.25; }
+      .btn.fdroid-btn { gap: 10px; background: #ffffff; color: #1f1d19; border-color: var(--line); }
+      .btn.fdroid-btn:hover { border-color: var(--accent); }
+      .btn.fdroid-btn img { width: 64px; height: auto; flex-shrink: 0; }
       .distribution { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 24px; margin-top: 36px; }
       .distribution a,
       .distribution .distribution-item { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-block: 1px solid var(--line); text-decoration: none; }
@@ -487,9 +492,11 @@
       .dl.nightly .tile { background: #1b5fc4; }
       .dl.stable { background: #fc7a0f; color: #1d0f00; }
       .dl.stable .tile { background: #e0650a; color: #1d0f00; }
-      .dl.pending { background: var(--surface); color: var(--muted); cursor: not-allowed; }
-      .dl.pending .tile { background: rgb(127 127 127 / .14); color: var(--muted); }
-      .dl:not(.pending):hover { filter: brightness(1.06); }
+      .dl.fdroid { background: var(--surface); color: var(--text); border-color: var(--line); }
+      .dl.fdroid .tile { background: #ffffff; min-width: 96px; padding: 8px 12px; }
+      .dl.fdroid .tile img { width: 72px; height: auto; }
+      .dl.fdroid:hover { filter: none; border-color: var(--accent); }
+      .dl:hover { filter: brightness(1.06); }
       [data-channel="nightly"] .actions .dl.nightly { order: -1; }
       .source-link { display: inline-block; margin-top: 18px; font-size: .95rem; color: var(--muted); }
 
@@ -531,12 +538,26 @@
         .grid, .both-cases, .devices { grid-template-columns: 1fr; }
         .devices div:nth-child(even), .devices div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 26px; }
         .channel { padding: 26px; }
+        .channel-actions .btn { width: 100%; justify-content: center; }
         .play-access { padding: 22px; }
         .play-step, .play-pending { padding: 18px; }
         .play-actions { padding-left: 0; }
         .play-actions .btn, .play-pending-actions .btn { width: 100%; justify-content: center; }
         section { padding: 76px 0; }
-        .hero { padding-top: 56px; }
+        .hero { padding: 20px 0 56px; }
+        h1 { font-size: clamp(1.8rem, 7.6vw, 2.4rem); line-height: 1.08; }
+        .lede { margin-top: 10px; font-size: .95rem; line-height: 1.45; }
+        .actions { margin-top: 16px; gap: 8px; }
+        .dl { min-height: 52px; }
+        .dl .tile { min-width: 68px; padding: 6px 10px; }
+        .dl .tile strong { font-size: 1.65rem; }
+        .dl.fdroid .tile { min-width: 84px; padding: 6px 10px; }
+        .dl.fdroid .tile img { width: 64px; }
+        .dl .label { padding: 8px 14px; }
+        .dl .label b { font-size: .95rem; }
+        .dl .label span { font-size: .8rem; }
+        .hero-meta { margin-top: 12px; font-size: .88rem; }
+        .hero-shot { margin-top: 32px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -611,13 +632,17 @@
           <h1>Advanced (hardware) keyboard control on Android</h1>
           <p class="lede">The open-source Android keyboard formerly known as Pastiera – free software under GPLv3 you can inspect, modify and share.</p>
           <div class="actions">
-            <a class="dl stable pending" data-dl="stable" role="link" aria-disabled="true">
-              <span class="tile"><small>Stable</small><strong data-dl-tile>26.10</strong></span>
-              <span class="label"><b>Download Stable</b><span data-dl-sub>Checking availability…</span></span>
+            <a class="dl stable" href="/plektra/download/stable/" data-dl="stable">
+              <span class="tile"><small>Stable</small><strong data-dl-tile>APK</strong></span>
+              <span class="label"><b>Download Stable APK</b><span data-dl-sub>Latest release on GitHub</span></span>
+            </a>
+            <a class="dl fdroid" href="https://f-droid.org/packages/rocks.pkb.plektra/">
+              <span class="tile" aria-hidden="true"><img src="/plektra/assets/distribution/fdroid.svg" alt="" width="72" height="22"></span>
+              <span class="label"><b>Stable on F-Droid</b><span>Main repository</span></span>
             </a>
             <a class="dl nightly" href="/plektra/download/nightly/" data-dl="nightly">
-              <span class="tile"><small data-dl-small>26.10</small><strong data-dl-tile>09</strong></span>
-              <span class="label"><b>Download Nightly</b><span data-dl-sub>Built 9 October 2026, 20:35 UTC</span></span>
+              <span class="tile"><small data-dl-small>Nightly</small><strong data-dl-tile>APK</strong></span>
+              <span class="label"><b>Download Nightly</b><span data-dl-sub>Latest development build</span></span>
             </a>
           </div>
           <p class="hero-meta" data-hero-meta>Stable is for everyday use. Nightly gets new features first.</p>
@@ -757,7 +782,7 @@
             <div>
               <h2>Download.</h2>
             </div>
-            <p>Stable is the release for everyday use. Nightly gets new features first and can contain bugs. Version numbers are dates: 26.10 is October 2026, and a Nightly adds the day and the UTC build time.</p>
+            <p>Stable is the release for everyday use. Nightly gets new features first and can contain bugs. Version numbers follow the release date as year and month, and Nightly builds add the day and UTC build time.</p>
           </div>
 
           <div class="channels">
@@ -766,17 +791,20 @@
                 <img src="/plektra/assets/logo-stable.svg" alt="" width="48" height="48">
                 <h3>Plektra</h3>
               </header>
-              <p class="desc">The release for everyday use. Version 26.10 brings Plektra’s first Stable release.</p>
-              <p class="calver" data-calver><span class="ym">26.10</span></p>
-              <p class="calver-date" data-calver-date><strong>October 2026</strong></p>
-              <p class="planned" data-when-missing>No stable release is published yet.</p>
-              <div data-when-available hidden>
-                <a class="btn primary" href="/plektra/download/stable/" data-apk-variant="no-accessibility">Download Plektra</a>
-                <div class="links">
-                  <a href="/plektra/download/stable/?variant=full" data-apk-variant="full">Full APK for Clicks launcher buttons</a>
-                  <a href="/plektra/download/stable/?to=notes">Release notes</a>
-                  <a href="/plektra/download/stable/?to=checksums" data-checksums hidden>SHA256SUMS</a>
-                </div>
+              <p class="desc">The release for everyday use, available as a direct GitHub APK or via F-Droid.</p>
+              <p class="calver" data-calver hidden></p>
+              <p class="calver-date" data-calver-date hidden></p>
+              <div class="channel-actions">
+                <a class="btn primary" href="/plektra/download/stable/" data-apk-variant="no-accessibility">Download Stable APK</a>
+                <a class="btn fdroid-btn" href="https://f-droid.org/packages/rocks.pkb.plektra/">
+                  <img src="/plektra/assets/distribution/fdroid.svg" alt="" width="64" height="19">
+                  <span>Install Stable on F-Droid</span>
+                </a>
+              </div>
+              <div class="links">
+                <a href="/plektra/download/stable/?variant=full" data-apk-variant="full">Full APK for Clicks launcher buttons</a>
+                <a href="/plektra/download/stable/?to=notes">Release notes</a>
+                <a href="/plektra/download/stable/?to=checksums" data-checksums hidden>SHA256SUMS</a>
               </div>
             </article>
 
@@ -786,25 +814,20 @@
                 <h3>Plektra Nightly</h3>
               </header>
               <p class="desc">Development builds with the newest features. Expect bugs and incomplete features now and then.</p>
-              <p class="planned" data-when-missing hidden>No Nightly is published right now.</p>
-              <p class="calver" data-calver><span class="ym">26.10</span><span class="rest">-nightly.<b>09</b>.203552Z</span></p>
-              <p class="calver-date" data-calver-date>Built <strong>9 October 2026</strong>, 20:35 UTC</p>
-              <div data-when-available>
+              <p class="calver" data-calver hidden></p>
+              <p class="calver-date" data-calver-date hidden></p>
+              <div class="channel-actions">
                 <a class="btn primary" href="/plektra/download/nightly/">Download APK</a>
-                <div class="links">
-                  <a href="/plektra/download/nightly/?variant=no-accessibility" data-apk-variant="no-accessibility">APK without accessibility service</a>
-                  <a href="/plektra/download/nightly/?to=notes">Release notes</a>
-                  <a href="/plektra/download/nightly/?to=checksums" data-checksums hidden>SHA256SUMS</a>
-                </div>
+              </div>
+              <div class="links">
+                <a href="/plektra/download/nightly/?variant=no-accessibility" data-apk-variant="no-accessibility">APK without accessibility service</a>
+                <a href="/plektra/download/nightly/?to=notes">Release notes</a>
+                <a href="/plektra/download/nightly/?to=checksums" data-checksums hidden>SHA256SUMS</a>
               </div>
             </article>
           </div>
 
           <div class="distribution" aria-label="App stores and updates">
-            <a href="https://f-droid.org/packages/rocks.pkb.plektra/">
-              <img class="fdroid" src="/plektra/assets/distribution/fdroid.svg" alt="" width="90" height="36">
-              <span><strong>F-Droid</strong><small>Main repository<br>Available now</small></span>
-            </a>
             <div class="distribution-item is-planned" aria-disabled="true">
               <img class="fdroid" src="/plektra/assets/distribution/fdroid.svg" alt="" width="90" height="36">
               <span><strong>F-Droid Nightly</strong><small>Separate Nightly repo<br>Not yet live</small></span>
@@ -1006,12 +1029,11 @@
     <script type="module" src="/release-statistics.mjs?v=558345d05015"></script>
     <script type="module" src="/plektra/assets/star-history.js?v=5a46d8a0ec81"></script>
     <script type="module">
-      import { findAsset, findChecksums, formatDate, latestRelease, versionOf } from "/plektra/assets/releases.js";
+      import { findAsset, findChecksums, formatDate, latestRelease, versionOf } from "/plektra/assets/releases.js?v=8bc50ba552e1";
 
       const root = document.documentElement;
       const shots = [...document.querySelectorAll("img[data-shot]")];
       const shotSrc = (img, channel) => `/plektra/assets/shots/${channel}/${img.dataset.shot}.webp${img.dataset.shotVersion ? `?v=${img.dataset.shotVersion}` : ""}`;
-      const state = { stable: undefined, nightly: undefined };
 
       // CalVer: YY.MM[.N] for Stable, YY.MM-nightly.DD.HHmmssZ for Nightly (UTC build time).
       function parseCalver(version) {
@@ -1023,46 +1045,28 @@
         return { base: `${yy}.${mm}`, patch, dd, hh, min, ss, year: 2000 + Number(yy), month, nightly: Boolean(dd) };
       }
 
-      function renderButtons() {
-        const stableButton = document.querySelector('[data-dl="stable"]');
-        const nightlyButton = document.querySelector('[data-dl="nightly"]');
-        const meta = document.querySelector("[data-hero-meta]");
-        const stable = state.stable && parseCalver(versionOf(state.stable));
-        const nightly = state.nightly && parseCalver(versionOf(state.nightly));
-        if (stable) {
-          stableButton.classList.remove("pending");
-          stableButton.removeAttribute("aria-disabled");
-          stableButton.removeAttribute("role");
-          stableButton.href = "/plektra/download/stable/";
-          stableButton.querySelector("[data-dl-tile]").textContent = stable.patch ? `${stable.base}.${stable.patch}` : stable.base;
-          stableButton.querySelector("[data-dl-sub]").textContent = `Released ${formatDate(state.stable.published_at)}`;
-        }
-        if (nightly) {
-          nightlyButton.querySelector("[data-dl-small]").textContent = nightly.base;
-          nightlyButton.querySelector("[data-dl-tile]").textContent = nightly.dd;
-          nightlyButton.querySelector("[data-dl-sub]").textContent = `Built ${Number(nightly.dd)} ${nightly.month} ${nightly.year}, ${nightly.hh}:${nightly.min} UTC`;
-        }
-        if (stable) meta.textContent = `Stable ${stable.base} is the release for everyday use. Nightly gets new features first.`;
-        else if (state.stable === null) {
-          stableButton.querySelector("[data-dl-sub]").textContent = "Not published yet";
-          meta.textContent = "The first Stable release will appear here when it is published. Nightly is available now.";
-        }
-      }
-
-      function renderCard(channel, release) {
-        const card = document.querySelector(`[data-release="${channel}"]`);
-        card.querySelector("[data-when-missing]").hidden = Boolean(release);
-        card.querySelector("[data-when-available]").hidden = !release;
+      function renderRelease(channel, release) {
         if (!release) return;
+        const card = document.querySelector(`[data-release="${channel}"]`);
+        const button = document.querySelector(`[data-dl="${channel}"]`);
         const version = parseCalver(versionOf(release));
         const calver = card.querySelector("[data-calver]");
         const date = card.querySelector("[data-calver-date]");
         if (version?.nightly) {
+          button.querySelector("[data-dl-small]").textContent = version.base;
+          button.querySelector("[data-dl-tile]").textContent = version.dd;
+          button.querySelector("[data-dl-sub]").textContent = `Built ${Number(version.dd)} ${version.month} ${version.year}, ${version.hh}:${version.min} UTC`;
           calver.innerHTML = `<span class="ym">${version.base}</span><span class="rest">-nightly.<b>${version.dd}</b>.${version.hh}${version.min}${version.ss}Z</span>`;
           date.innerHTML = `Built <strong>${Number(version.dd)} ${version.month} ${version.year}</strong>, ${version.hh}:${version.min} UTC`;
         } else if (version) {
+          button.querySelector("[data-dl-tile]").textContent = versionOf(release);
+          button.querySelector("[data-dl-sub]").textContent = `Released ${formatDate(release.published_at)}`;
           calver.innerHTML = `<span class="ym">${version.base}</span>${version.patch ? `<span class="rest">.<b>${version.patch}</b></span>` : ""}`;
           date.innerHTML = `<strong>${version.month} ${version.year}</strong>, released ${formatDate(release.published_at)}`;
+        }
+        if (version) {
+          calver.hidden = false;
+          date.hidden = false;
         }
         for (const link of card.querySelectorAll("[data-apk-variant]")) {
           link.hidden = !findAsset(release, link.dataset.apkVariant);
@@ -1099,11 +1103,9 @@
 
       // Release data for the download cards.
       for (const channel of ["stable", "nightly"]) {
-        latestRelease(channel).then((release) => {
-          state[channel] = release;
-          renderCard(channel, release);
-          renderButtons();
-        }).catch(() => {});
+        latestRelease(channel).then(release => renderRelease(channel, release)).catch(() => {
+          // Keep the permanent download links and version-neutral labels.
+        });
       }
 
       // Draw section divider rules once on scroll; page content stays visible from initial paint.

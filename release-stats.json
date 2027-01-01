@@ -45,7 +45,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 619966095,
@@ -98,7 +98,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 623044335,
@@ -164,7 +164,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 626154944,
@@ -236,7 +236,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 631547206,
@@ -308,7 +308,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 656979007,
@@ -380,7 +380,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 676298536,
@@ -452,7 +452,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 752478284,
@@ -571,7 +571,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 876532939,
@@ -662,7 +662,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 876528024,
@@ -703,7 +703,7 @@
         "72h": null
       },
       "current": {
-        "captured_at": "2027-01-01T23:52:01Z",
+        "captured_at": "2027-01-01T23:57:01Z",
         "assets": [
           {
             "asset_id": 986526009,
@@ -725,10 +725,51 @@
           }
         ]
       }
+    },
+    {
+      "release_id": 507038981,
+      "tag": "nightly/v27.01-nightly.01.223919Z",
+      "published_at": "2027-01-01T23:52:10Z",
+      "channel": "nightly",
+      "prerelease": true,
+      "first_seen_at": "2027-01-01T23:57:01Z",
+      "initial_asset_ids": [
+        986550663,
+        986552916,
+        986554735
+      ],
+      "asset_changes_detected": false,
+      "snapshots": {
+        "24h": null,
+        "72h": null
+      },
+      "current": {
+        "captured_at": "2027-01-01T23:57:01Z",
+        "assets": [
+          {
+            "asset_id": 986550663,
+            "name": "Plektra-27.01-nightly.01.223919Z-full.apk",
+            "created_at": "2027-01-01T23:50:26Z",
+            "download_count": 0
+          },
+          {
+            "asset_id": 986552916,
+            "name": "Plektra-27.01-nightly.01.223919Z-no-accessibility.apk",
+            "created_at": "2027-01-01T23:50:53Z",
+            "download_count": 0
+          },
+          {
+            "asset_id": 986554735,
+            "name": "Plektra-27.01-nightly.01.223919Z-fdroid.apk",
+            "created_at": "2027-01-01T23:51:19Z",
+            "download_count": 0
+          }
+        ]
+      }
     }
   ],
-  "last_checked_at": "2027-01-01T23:52:01Z",
+  "last_checked_at": "2027-01-01T23:57:01Z",
   "next_measurement_at": "2027-01-02T23:52:08Z",
-  "next_collection_at": "2027-01-01T23:57:00Z",
+  "next_collection_at": "2027-01-02T00:02:00Z",
   "next_publication_at": "2027-01-02T03:17:00Z"
 }

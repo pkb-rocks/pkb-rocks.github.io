@@ -44,17 +44,20 @@
     <h2>Summary</h2>
     <p>Plektra is a free, open-source (GPLv3) Android keyboard for phones with physical keyboards. Everything you type stays strictly on your device. Plektra never transmits your everyday typing, and contains no advertising, no analytics SDKs, and no third-party tracking.</p>
 
-    <h2>1. Local Text Input &amp; Dictionaries</h2>
+    <h2>1. Local Text Input, Autocorrect &amp; Clipboard</h2>
     <ul>
       <li>Text input, auto-correction, next-word predictions, personal dictionary learning, clipboard history, and snippets are processed and stored strictly locally on your device.</li>
+      <li>When you intentionally override an autocorrection, Plektra keeps that pair only in session memory if personalization is disabled. With personalization enabled, Plektra stores only a local salted fingerprint as a counter on the first override and applies the exception permanently locally from the second identical override onwards (resettable in settings). Confidential input fields are never learned.</li>
+      <li>Ordinary clipboard history entries expire on your chosen schedule and can be edited locally on long press without modifying Android’s system clipboard. Sensitive entries have no persistent editing view: six- or eight-digit numeric codes are shown as readable OTPs by default unless full masking is enabled, four-digit sensitive numbers remain fully masked, and other sensitive entries mask inner characters and re-lock immediately on release or focus loss.</li>
+      <li>Sensitive four- to eight-digit possible codes expire after 60 seconds and can optionally be removed after a confirmed paste. On expiry, manual deletion, or confirmed post-paste removal of a sensitive entry, Plektra also attempts to clear Android’s system clipboard only after verifying that the current clip matches the same text and copy timestamp; if a newer copy exists (even with identical text) or verification is uncertain, the system clipboard stays untouched. Because Android restricts background clipboard access and offers no atomic check-and-clear operation, clearing only runs when Android permits access and cannot eliminate a simultaneous copy race from another app.</li>
       <li>Plektra never transmits what you type in other apps to PKB.rocks or any third party.</li>
       <li>The only typing-related data that can ever leave your device are Monkeytype-style typing-practice benchmarks you explicitly choose to share (see Section 5) and diagnostic logs you manually record inside Plektra’s own test field and actively export or share yourself (see Section 7).</li>
     </ul>
 
-    <h2>2. Optional Downloads (Language Models &amp; Dictionaries)</h2>
+    <h2>2. Optional Downloads &amp; Static Release Notes</h2>
     <ul>
-      <li>Downloading additional dictionaries or offline language models is optional and only happens when you trigger a download in Settings.</li>
-      <li>Model and dictionary files are fetched from GitHub Releases (<code>github.com/pkb-rocks/plektra-dict</code>). Once downloaded, predictions run completely offline on your device.</li>
+      <li>Downloading additional dictionaries or offline language models is optional and only happens when you trigger a download in Settings or the setup assistant. Model and dictionary files are fetched from GitHub Releases (<code>github.com/pkb-rocks/plektra-dict</code>); once downloaded, predictions run completely offline on your device.</li>
+      <li>To show localized release notes on updates or available language and layout lists, Plektra may fetch static files from <code>pkb.rocks</code> (such as <code>https://pkb.rocks/releases/…</code>) and GitHub, with a built-in local fallback if unavailable.</li>
     </ul>
 
     <h2>3. Optional Accessibility Service (Hardware Key Filtering)</h2>
@@ -83,7 +86,7 @@
       <li>F-Droid installations (including builds installed through F-Droid) and Google Play editions (<code>rocks.pkb.plektra.unsovereign</code>, <code>rocks.pkb.plektra.unsovereign.nightly</code>) never perform this status check and never schedule related background work or notifications.</li>
       <li>The request contains no device identifiers, account details, usage statistics, or tracking parameters. Standard HTTPS transport data (such as IP address) is processed solely by the static hosting infrastructure serving <code>pkb.rocks</code> (GitHub Pages) to deliver the file and is not collected or stored by Plektra.</li>
       <li>The static file only toggles per-channel availability; it does not deliver remote text, advertisements, or arbitrary destination URLs. All notice text and links are built into the app.</li>
-      <li>Checks run at most every 12 hours (and before displaying a scheduled reminder) and stop permanently once the campaign is turned off, after at most 21 days from the update, or immediately if you dismiss the notice. Once stopped or dismissed, all related background jobs are cancelled and no further requests are sent.</li>
+      <li>Checks run at most every 12 hours (and before displaying a scheduled reminder). The 21-day runtime (and day 0, 3, and 7 reminder schedule) starts only once that channel’s status first becomes <code>active</code> – a <code>pending</code> status does not consume this period. Requests stop permanently 21 days after first activation, as soon as the campaign is turned off, or immediately if you dismiss the notice. Once stopped or dismissed, all related background jobs are cancelled and no further requests are sent.</li>
     </ul>
 
     <h2>7. Diagnostics &amp; Backups</h2>

@@ -1,5 +1,5 @@
-// Invitations stay hidden until membership and the complete download path have been verified.
-const group = null;
+// The public status file controls each channel independently. Destinations stay local.
+const group = "https://groups.google.com/g/plektra-early-access/about";
 
 export function playAccess(channel, status, groupUrl = group) {
   if (channel !== "nightly" && channel !== "stable") return null;
@@ -37,14 +37,18 @@ export function renderPlay(root, status, groupUrl = group) {
 
 if (typeof document !== "undefined") {
   const root = document.documentElement;
+  // Keep the disabled message out of the loading state. A failed request
+  // shows the fallback and leaves every enrolment link disabled.
   let status;
-  const render = () => renderPlay(root, status);
+  const render = () => {
+    if (status !== undefined) renderPlay(root, status);
+  };
   new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["data-channel"] });
-  render();
-  if (group) {
-    fetch("/play-status-v1.json", { cache: "no-store", credentials: "omit", redirect: "error" })
-      .then(response => response.ok ? response.json() : null)
-      .then(result => { status = result; render(); })
-      .catch(() => {});
-  }
+  for (const element of root.querySelectorAll("[data-play-pending]")) element.hidden = true;
+  fetch("/play-status-v1.json", {
+    cache: "no-store", credentials: "omit", redirect: "error", signal: AbortSignal.timeout?.(10000),
+  })
+    .then(response => response.ok ? response.json() : null)
+    .catch(() => null)
+    .then(result => { status = result; render(); });
 }

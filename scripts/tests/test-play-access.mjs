@@ -17,6 +17,18 @@ for (const channel of ["stable", "nightly"]) {
   assert.equal(!!playAccess(channel, config), config[channel] === "active");
   const id = "rocks.pkb.plektra.unsovereign" + (channel === "nightly" ? ".nightly" : "");
   root.dataset.channel = channel;
+  const other = channel === "stable" ? "nightly" : "stable";
+  const single = { ...both, [other]: "pending" };
+  renderPlay(root, single);
+  assert.equal(fields.group.href, "https://groups.google.com/g/plektra-early-access/about");
+  assert.equal(fields.optin.href, "https://play.google.com/apps/testing/" + id);
+  root.dataset.channel = other;
+  renderPlay(root, single);
+  assert.equal(fields.invite.hidden, true);
+  assert.equal(fields.pending.hidden, false);
+  for (const key of ["group", "optin", "store"]) assert.equal(fields[key].href, undefined);
+  assert.equal(fields.qr.src, undefined);
+  root.dataset.channel = channel;
   renderPlay(root, both, group);
   assert.equal(fields.invite.hidden, false);
   assert.equal(fields.pending.hidden, true);
@@ -35,3 +47,31 @@ for (const channel of ["stable", "nightly"]) {
   }
   assert.equal(playAccess(channel, both, null), null);
 }
+
+// Channel switches on a live page must change all destinations together.
+for (const channel of ["stable", "nightly", "stable"]) {
+  const pkg = "rocks.pkb.plektra.unsovereign" + (channel === "nightly" ? ".nightly" : "");
+  root.dataset.channel = channel;
+  renderPlay(root, { ...both, group: "https://example.org/" });
+  assert.equal(fields.group.href, "https://groups.google.com/g/plektra-early-access/about");
+  assert.equal(fields.optin.href, "https://play.google.com/apps/testing/" + pkg);
+  assert.equal(fields.store.href, "https://play.google.com/store/apps/details?id=" + pkg);
+  assert.equal(fields.qr.src, "/plektra/assets/play-" + channel + ".svg");
+  assert.equal(fields.channel.textContent, channel === "nightly" ? "Nightly" : "Stable");
+  assert.equal(fields.pending.hidden, true);
+  assert.equal(fields.invite.hidden, false);
+  renderPlay(root, { ...both, [channel]: "off" });
+  assert.equal(fields.invite.hidden, true);
+  for (const key of ["group", "optin", "store"]) assert.equal(fields[key].href, undefined);
+  assert.equal(fields.qr.src, undefined);
+}
+
+const page = readFileSync("index.html", "utf8");
+const section = page.slice(page.indexOf('id="google-play"'), page.indexOf('<div class="both"'));
+for (const key of ["group", "optin", "store", "qr", "channel", "invite", "pending"]) {
+  assert.match(section, new RegExp("data-play-" + key + "(?:\\s|>)"));
+}
+assert.match(section, /App not available\?/);
+assert.doesNotMatch(section, /<details|[·|]/);
+assert.doesNotMatch(page, /\.reveal-on\s+\[data-reveal\]|--delay|data-reveal\], \.rule/);
+assert.match(page, /\.reveal-on \.rule\.is-in/);

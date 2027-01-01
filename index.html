@@ -296,8 +296,18 @@
         text-transform: uppercase;
       }
       .play-lead { margin: 8px 0 0; color: var(--muted); font-size: .98rem; }
+      .play-nightly-note { display: none; }
+      [data-channel="nightly"] .play-nightly-note { display: inline; }
       .play-channel-tools { display: grid; justify-items: end; gap: 8px; }
-      .play-direct { margin: 0; font-size: .85rem; color: var(--muted); }
+      .play-direct {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        margin: 0;
+        font-size: .85rem;
+        color: var(--muted);
+      }
       .play-direct a { color: var(--accent-text); text-underline-offset: 3px; }
       .play-pending {
         margin-top: 28px;
@@ -347,17 +357,26 @@
       .play-step h4 { margin: 0 0 6px; font: 600 1.06rem/1.3 var(--sans); }
       .play-step p { margin: 0; color: var(--muted); font-size: .95rem; }
       .play-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; padding-left: 42px; }
-      .play-pledge {
+      .play-note {
         margin: 0;
-        padding: 16px 20px;
+        padding: 14px 18px;
         border-radius: 14px;
         border: 1px solid var(--line);
         background: var(--bg);
         font-size: .93rem;
         color: var(--muted);
       }
-      .play-pledge strong { color: var(--text); }
-      .play-pledge a { color: var(--accent-text); text-underline-offset: 3px; }
+      .play-note strong { color: var(--text); }
+      .play-pledge {
+        padding: 18px 20px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: .94rem;
+        color: var(--muted);
+      }
+      .play-pledge h4 { margin: 0 0 4px; font: 600 1rem/1.3 var(--sans); color: var(--text); }
+      .play-pledge p { margin: 0; }
       .play-qr-card {
         padding: 24px 20px;
         border-radius: 16px;
@@ -379,45 +398,6 @@
       .play-qr-frame img { width: 180px; height: 180px; }
       .play-qr-title { margin: 0; font-weight: 600; font-size: .98rem; color: var(--text); }
       .play-qr-caption { margin: 0; font-size: .88rem; color: var(--muted); max-width: 28ch; }
-      .play-help {
-        border-radius: 16px;
-        border: 1px solid var(--line);
-        background: var(--bg);
-        overflow: hidden;
-      }
-      .play-help summary {
-        padding: 16px 20px;
-        font-weight: 500;
-        font-size: .96rem;
-        cursor: pointer;
-        list-style: none;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      .play-help summary::-webkit-details-marker { display: none; }
-      .play-help summary::after {
-        content: "+";
-        font: 500 1.2rem/1 var(--mono);
-        color: var(--accent-text);
-        flex-shrink: 0;
-      }
-      .play-help[open] summary::after { content: "\2212"; }
-      .play-help-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px 24px;
-        margin: 0;
-        padding: 18px 20px 20px;
-        border-top: 1px solid var(--line);
-      }
-      .play-help-list dt { font-weight: 600; font-size: .93rem; color: var(--text); margin-bottom: 4px; }
-      .play-help-list dd { margin: 0; font-size: .9rem; color: var(--muted); }
-      .play-help-list code { font: 500 .84rem var(--mono); color: var(--text); overflow-wrap: anywhere; }
-      @media (hover: none) and (pointer: coarse) {
-        .play-qr-card { display: none; }
-      }
 
       .both { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; margin-top: 88px; }
       .both h3 { font-size: 2.4rem; line-height: 1.05; }
@@ -536,15 +516,7 @@
       .calver-date { margin: 0 0 26px; font-size: .98rem; color: var(--muted); }
       .calver-date strong { color: var(--text); font-weight: 600; }
 
-      /* Scroll reveal: fade and rise 28px once. */
-      .reveal-on [data-reveal] {
-        opacity: 0;
-        transform: translateY(28px);
-        transition:
-          opacity .9s cubic-bezier(.215, .61, .355, 1) var(--delay, 0s),
-          transform .9s cubic-bezier(.215, .61, .355, 1) var(--delay, 0s);
-      }
-      .reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
+      /* Section divider draw animation; page content stays visible from initial paint. */
       .rule { height: 1px; background: var(--line); transform-origin: left; }
       .reveal-on .rule { transform: scaleX(0); transition: transform .7s cubic-bezier(.45, 0, .2, 1); }
       .reveal-on .rule.is-in { transform: scaleX(1); }
@@ -560,7 +532,7 @@
         .section-head, .chapter, .both, footer .wrap { grid-template-columns: 1fr; gap: 28px; }
         .chapter-title { position: static; }
         .channels { grid-template-columns: 1fr; }
-        .play-invite-grid, .play-help-list { grid-template-columns: 1fr; }
+        .play-invite-grid { grid-template-columns: 1fr; }
         .play-channel-tools { justify-items: start; }
       }
       @media (max-width: 640px) {
@@ -651,10 +623,10 @@
 
     <main>
       <div class="wrap hero" id="plektra">
-        <div class="hero-text" data-reveal-group data-stagger>
-          <h1 data-reveal>Advanced (hardware) keyboard control on Android</h1>
-          <p class="lede" data-reveal>The open-source Android keyboard formerly known as Pastiera – free software under GPLv3 you can inspect, modify and share.</p>
-          <div class="actions" data-reveal>
+        <div class="hero-text">
+          <h1>Advanced (hardware) keyboard control on Android</h1>
+          <p class="lede">The open-source Android keyboard formerly known as Pastiera – free software under GPLv3 you can inspect, modify and share.</p>
+          <div class="actions">
             <a class="dl stable pending" data-dl="stable" role="link" aria-disabled="true">
               <span class="tile"><small>Stable</small><strong data-dl-tile>26.10</strong></span>
               <span class="label"><b>Download Stable</b><span data-dl-sub>Checking availability…</span></span>
@@ -664,10 +636,10 @@
               <span class="label"><b>Download Nightly</b><span data-dl-sub>Built 9 October 2026, 20:35 UTC</span></span>
             </a>
           </div>
-          <p class="hero-meta" data-hero-meta data-reveal>Stable is for everyday use. Nightly gets new features first.</p>
-          <a class="compare-link" href="/keyboards/" data-reveal>Compare Android keyboards <span aria-hidden="true">→</span></a>
+          <p class="hero-meta" data-hero-meta>Stable is for everyday use. Nightly gets new features first.</p>
+          <a class="compare-link" href="/keyboards/">Compare Android keyboards <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-shot" data-reveal>
+        <div class="hero-shot">
           <img src="/plektra/assets/shots/stable/01-devices.webp?v=113f2168fb16" data-shot="01-devices" width="1320" height="996"
                alt="Plektra on a Titan 2, Titan 2 Elite, upcoming Clicks Communicator and Pixel 7a, each suggesting “tomorrow” in a note" data-shot-version="113f2168fb16">
         </div>
@@ -676,7 +648,7 @@
       <section id="features" class="drawn">
         <div class="rule"></div>
         <div class="wrap">
-          <div class="section-head" data-reveal>
+          <div class="section-head">
             <div>
               <h2>Features</h2>
             </div>
@@ -686,32 +658,32 @@
           </div>
 
           <div class="chapter" id="keys">
-            <div class="chapter-title" data-reveal>
+            <div class="chapter-title">
               <h3>Keys and bar</h3>
               <p>Configure the keyboard bar, modifier indicators and software key geometry.</p>
             </div>
-            <div class="grid" data-reveal-group>
-              <figure class="feature" data-reveal>
+            <div class="grid">
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/02-keyboard-bar.webp?v=e6fb0dacb385" data-shot="02-keyboard-bar" width="1320" height="996" loading="lazy" alt="Titan 2 Elite with the keyboard bar showing suggestions and menu buttons" data-shot-version="e6fb0dacb385"></button>
                 <figcaption><h4>Modular toolbar configuration</h4><p>Configure suggestions, character variations and menu buttons independently.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/03-bar-configurations.webp?v=fdb723506dca" data-shot="03-bar-configurations" width="1320" height="996" loading="lazy" alt="Four bar configurations: full bar, suggestions, LED strip and hidden" data-shot-version="fdb723506dca"></button>
                 <figcaption><h4>Adjustable interface density</h4><p>Choose a full bar, compact controls, a modifier LED strip or a hidden bar.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/04-slim-profile.webp?v=ca41776510f3" data-shot="04-slim-profile" width="1320" height="996" loading="lazy" alt="Normal and Slim keyboard bar profiles compared" data-shot-version="ca41776510f3"></button>
                 <figcaption><h4>Dual profiles: Normal and Slim</h4><p>Configure Normal and Slim independently, then switch between the two profiles.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/05-shared-row.webp?v=cd09bf644f88" data-shot="05-shared-row" width="1320" height="996" loading="lazy" alt="Stacked bar and shared row compared" data-shot-version="cd09bf644f88"></button>
                 <figcaption><h4>Flexible toolbar layouts</h4><p>Place suggestions and actions in a shared row or arrange them in stacked rows.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/14-modifiers.webp?v=175ad72c4360" data-shot="14-modifiers" width="1320" height="996" loading="lazy" alt="Keyboard bar showing an active and a locked modifier" data-shot-version="175ad72c4360"></button>
                 <figcaption><h4>Live modifier state indicators</h4><p>See active and locked modifiers in the keyboard bar or Android status bar.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/20-key-arrangement.webp?v=7b0d78a9ca62" data-shot="20-key-arrangement" width="1320" height="996" loading="lazy" alt="Software keyboard with ortholinear and staggered key arrangements" data-shot-version="7b0d78a9ca62"></button>
                 <figcaption><h4>Ortholinear and staggered key geometries</h4><p>Choose ortholinear or staggered rows for the software keyboard.</p></figcaption>
               </figure>
@@ -719,48 +691,48 @@
           </div>
 
           <div class="chapter" id="text">
-            <div class="chapter-title" data-reveal>
+            <div class="chapter-title">
               <h3>Text and tools</h3>
               <p>Fewer keystrokes for the words, characters and text you use often.</p>
             </div>
-            <div class="grid" data-reveal-group>
-              <figure class="feature" data-reveal>
+            <div class="grid">
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/06-suggestions.webp?v=8f89125113bb" data-shot="06-suggestions" width="1320" height="996" loading="lazy" alt="Word suggestions for a partly typed word" data-shot-version="8f89125113bb"></button>
                 <figcaption><h4>Predictive text and completions</h4><p>Complete words from suggestions as you type. Dictionaries and locally learned next words are supported.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/07-variations.webp?v=c2b8d32efca1" data-shot="07-variations" width="1320" height="996" loading="lazy" alt="Character variations for the last typed key in the bar" data-shot-version="c2b8d32efca1"></button>
                 <figcaption><h4>Contextual character variations</h4><p>Select accented letters and symbols from the variations for the current character.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/19-key-popup.webp?v=fb9c374abd46" data-shot="19-key-popup" width="1320" height="996" loading="lazy" alt="Long-press popup with alternate characters on the software keyboard" data-shot-version="fb9c374abd46"></button>
                 <figcaption><h4>Long-press secondary characters</h4><p>Long-press a software key to select its secondary characters.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/08-snippet-selection.webp?v=fca7f94e1740" data-shot="08-snippet-selection" width="1320" height="996" loading="lazy" alt="Saved snippets for an address, an email and a date" data-shot-version="fca7f94e1740"></button>
                 <figcaption><h4>Expandable text snippets &amp; templates</h4><p>Save reusable text such as addresses, email addresses and dates. Find snippets with a short prefix.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/09-snippet-result.webp?v=8b7a8cc4364f" data-shot="09-snippet-result" width="1320" height="996" loading="lazy" alt="A snippet shortcut before and after expansion" data-shot-version="8b7a8cc4364f"></button>
                 <figcaption><h4>Text shortcut expansion</h4><p>Expand a snippet shortcut into its saved text.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/10-symbols.webp?v=1131a4886805" data-shot="10-symbols" width="1320" height="996" loading="lazy" alt="SYM page with symbols mapped to the physical keys" data-shot-version="1131a4886805"></button>
                 <figcaption><h4>Direct SYM layer mapping</h4><p>Open SYM pages and enter symbols using the corresponding physical keys.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/11-emoji.webp?v=e0724a37cbfa" data-shot="11-emoji" width="1320" height="996" loading="lazy" alt="Emoji picker below a conversation" data-shot-version="e0724a37cbfa"></button>
                 <figcaption><h4>Integrated, low-profile emoji picker</h4><p>Browse and insert emoji from the keyboard.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/12-clipboard.webp?v=c4061de36fc1" data-shot="12-clipboard" width="1320" height="996" loading="lazy" alt="Clipboard history with copied entries" data-shot-version="c4061de36fc1"></button>
                 <figcaption><h4>Integrated clipboard manager</h4><p>Browse clipboard history and insert a saved entry.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/13-selection.webp?v=ea1c82b010e5" data-shot="13-selection" width="1320" height="996" loading="lazy" alt="Text selected with keyboard controls" data-shot-version="ea1c82b010e5"></button>
                 <figcaption><h4>Keyboard text selection</h4><p>Select text using physical keyboard controls.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/21-ctrl-navigation.webp?v=a1acb81e05c8" data-shot="21-ctrl-navigation" width="1320" height="996" loading="lazy" alt="Ctrl layer with navigation and editing actions on the keys" data-shot-version="a1acb81e05c8"></button>
                 <figcaption><h4>Terminal-style Ctrl navigation and selection</h4><p>Use Ctrl shortcuts to move the cursor, select text, copy and paste.</p></figcaption>
               </figure>
@@ -768,24 +740,24 @@
           </div>
 
           <div class="chapter" id="look">
-            <div class="chapter-title" data-reveal>
+            <div class="chapter-title">
               <h3>Look and layout</h3>
               <p>Interface themes, regional layouts and software keyboard mode.</p>
             </div>
-            <div class="grid" data-reveal-group>
-              <figure class="feature software-gallery" data-reveal>
+            <div class="grid">
+              <figure class="feature software-gallery">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/16-software-keyboard.webp?v=9881f3f3caf6" data-shot="16-software-keyboard" width="1320" height="720" loading="lazy" alt="Four Pixel 7a software keyboards in Cloud Tap, Cobalt, Volcanic Dusk and High Contrast" data-shot-version="9881f3f3caf6"></button>
                 <figcaption><h4>Standalone software keyboard mode</h4><p>Use the software keyboard on phones without physical keys, with suggestions, symbols and snippets.</p></figcaption>
               </figure>
-              <figure class="feature theme-gallery" data-reveal>
+              <figure class="feature theme-gallery">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/15-hardware-themes.webp?v=64c69d84a2a1" data-shot="15-hardware-themes" width="1320" height="996" loading="lazy" alt="Nine keyboard bar themes, from Plektra Dark to Transparent Dark" data-shot-version="64c69d84a2a1"></button>
                 <figcaption><h4>Nine built-in interface themes</h4><p>Choose from nine built-in keyboard bar themes.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/17-layouts.webp?v=0de84ca6a3f9" data-shot="17-layouts" width="1320" height="996" loading="lazy" alt="QWERTY, AZERTY and QWERTZ layouts" data-shot-version="0de84ca6a3f9"></button>
                 <figcaption><h4>Native QWERTY, AZERTY, and QWERTZ support</h4><p>Select QWERTY, AZERTY or QWERTZ, including German umlauts.</p></figcaption>
               </figure>
-              <figure class="feature" data-reveal>
+              <figure class="feature">
                 <button class="shot" type="button"><img src="/plektra/assets/shots/stable/18-high-contrast.webp?v=1547eb5b8d2d" data-shot="18-high-contrast" width="1320" height="996" loading="lazy" alt="High-contrast theme on a Titan 2 Elite and a Pixel 7a" data-shot-version="1547eb5b8d2d"></button>
                 <figcaption><h4>High-contrast mode for improved visibility</h4><p>Use a high-contrast theme with clear key outlines and distinct modifier indicators.</p></figcaption>
               </figure>
@@ -797,15 +769,15 @@
       <section id="download" class="drawn">
         <div class="rule"></div>
         <div class="wrap">
-          <div class="section-head" data-reveal>
+          <div class="section-head">
             <div>
               <h2>Download.</h2>
             </div>
             <p>Stable is the release for everyday use. Nightly gets new features first and can contain bugs. Version numbers are dates: 26.10 is October 2026, and a Nightly adds the day and the UTC build time.</p>
           </div>
 
-          <div class="channels" data-reveal-group>
-            <article class="channel theme-stable" data-release="stable" data-reveal>
+          <div class="channels">
+            <article class="channel theme-stable" data-release="stable">
               <header>
                 <img src="/plektra/assets/logo-stable.svg" alt="" width="48" height="48">
                 <h3>Plektra</h3>
@@ -824,7 +796,7 @@
               </div>
             </article>
 
-            <article class="channel theme-nightly" data-release="nightly" data-reveal>
+            <article class="channel theme-nightly" data-release="nightly">
               <header>
                 <img src="/plektra/assets/logo-nightly.svg" alt="" width="48" height="48">
                 <h3>Plektra Nightly</h3>
@@ -844,7 +816,7 @@
             </article>
           </div>
 
-          <div class="distribution" aria-label="App stores and updates" data-reveal>
+          <div class="distribution" aria-label="App stores and updates">
             <a href="https://f-droid.org/packages/rocks.pkb.plektra/">
               <img class="fdroid" src="/plektra/assets/distribution/fdroid.svg" alt="" width="90" height="36">
               <span><strong>F-Droid</strong><small>Main repository<br>Available now</small></span>
@@ -855,7 +827,7 @@
             </div>
             <a href="#google-play">
               <img src="/plektra/assets/distribution/google-play.png" alt="" width="36" height="36">
-              <span><strong>Google Play</strong><small>Closed testing<br>Status &amp; access</small></span>
+              <span><strong>Google Play</strong><small>Early access<br>Automatic updates</small></span>
             </a>
             <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22rocks.pkb.plektra.nightly%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fpkb-rocks%2Fplektra%2Freleases%22%2C%22author%22%3A%22pkb-rocks%22%2C%22name%22%3A%22Plektra%20Nightly%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22nightly%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22-full%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D">
               <img src="/plektra/assets/distribution/obtainium.svg" alt="" width="36" height="36">
@@ -863,7 +835,7 @@
             </a>
           </div>
 
-          <p class="variant-note" data-reveal>The recommended Stable download includes the regular keyboard features and TalkBack support, without the additional Clicks accessibility service. Choose the Full APK if you need Clicks launcher-button remapping. You can install either variant over the other and keep your settings and data. <a href="https://github.com/pkb-rocks/plektra/blob/main/docs/getting-started.md">Installation guide</a> and <a href="https://github.com/pkb-rocks/plektra/releases">all releases</a>.</p>
+          <p class="variant-note">The recommended Stable download includes the regular keyboard features and TalkBack support, without the additional Clicks accessibility service. Choose the Full APK if you need Clicks launcher-button remapping. You can install either variant over the other and keep your settings and data. <a href="https://github.com/pkb-rocks/plektra/blob/main/docs/getting-started.md">Installation guide</a> and <a href="https://github.com/pkb-rocks/plektra/releases">all releases</a>.</p>
 
           <div id="google-play" class="play-access" aria-labelledby="google-play-heading">
             <div class="play-head">
@@ -874,7 +846,7 @@
                     <h3 id="google-play-heading">Google Play</h3>
                     <span class="play-channel-badge" data-play-channel>Stable</span>
                   </div>
-                  <p class="play-lead">Plektra (formerly Pastiera) in Google Play closed testing for Stable and Nightly. Switch channels to check status or entry details.</p>
+                  <p class="play-lead" data-play-invite hidden>Get early access to Plektra on Google Play and receive automatic updates. <span class="play-nightly-note">Nightly builds include experimental features and may contain bugs.</span></p>
                 </div>
               </div>
               <div class="play-channel-tools">
@@ -882,13 +854,13 @@
                   <button type="button" data-set-channel="stable" aria-pressed="true">Stable</button>
                   <button type="button" data-set-channel="nightly" aria-pressed="false">Nightly</button>
                 </div>
-                <p class="play-direct">Direct links: <a href="/?channel=stable#google-play">Stable</a> <span aria-hidden="true">·</span> <a href="/?channel=nightly#google-play">Nightly</a></p>
+                <p class="play-direct"><span>Direct links</span> <a href="/?channel=stable#google-play">Stable</a> <a href="/?channel=nightly#google-play">Nightly</a></p>
               </div>
             </div>
 
             <div class="play-pending" data-play-pending>
-              <p class="play-pending-title">Google Play access is currently being prepared.</p>
-              <p>Plektra’s Stable and Nightly editions on Google Play are in closed testing while public opt-in access is being set up. No release date on Google Play is promised before approval.</p>
+              <p class="play-pending-title">Google Play early access is currently unavailable for this channel.</p>
+              <p>You can install Plektra directly from GitHub or via F-Droid instead.</p>
               <div class="play-pending-actions">
                 <a class="btn primary" href="#download">Download APK from GitHub</a>
                 <a class="btn" href="https://f-droid.org/packages/rocks.pkb.plektra/">Install Stable on F-Droid</a>
@@ -902,12 +874,12 @@
                     <div class="play-step-head">
                       <span class="play-step-num" aria-hidden="true">1</span>
                       <div>
-                        <h4>Unlock access via Google Group</h4>
-                        <p>New to Plektra on Google Play? Join the <strong>Plektra Early Access</strong> group once using the same Google account as your Android phone. Google sends one automatic membership notice when existing Play testers are added to the group; no mailing-list posts follow. Already eligible or invited? Skip straight to step 2.</p>
+                        <h4>Join the Early Access group</h4>
+                        <p>Join once using the same Google account you use on your Android device.</p>
                       </div>
                     </div>
                     <div class="play-actions">
-                      <a class="btn" data-play-group>Join Plektra Early Access group</a>
+                      <a class="btn" data-play-group>Join Google Group</a>
                     </div>
                   </div>
 
@@ -915,55 +887,36 @@
                     <div class="play-step-head">
                       <span class="play-step-num" aria-hidden="true">2</span>
                       <div>
-                        <h4>Become a <span data-play-channel>Stable</span> tester &amp; install</h4>
-                        <p>Open Google Play’s testing page with the same Google account and select <strong>Become a tester</strong>. The confirmation page (“You are a tester”) links directly to the Play Store download – no need to return here.</p>
+                        <h4>Become a tester</h4>
+                        <p>Confirm your participation on Google Play and install Plektra.</p>
                       </div>
                     </div>
                     <div class="play-actions">
                       <a class="btn primary" data-play-optin>Become a tester</a>
-                      <a class="btn" data-play-store>Open Play Store (existing testers)</a>
+                      <a class="btn" data-play-store>Already a tester? Install now</a>
                     </div>
                   </div>
 
-                  <p class="play-pledge">
-                    <strong>Help bring Plektra to everyone on Google Play:</strong> closed testing requires testers to stay opted in for at least 14 consecutive days. Please use Plektra day to day and share feedback or bugs on <a href="https://github.com/pkb-rocks/plektra/issues">GitHub</a>.
-                  </p>
+                  <p class="play-note"><strong>App not available?</strong> Google Play may take some time to recognize your membership. Please try again later.</p>
+
+                  <div class="play-pledge">
+                    <h4>Help us launch on Google Play ❤️</h4>
+                    <p>Please stay enrolled for at least 14 days and use Plektra regularly.</p>
+                  </div>
                 </div>
 
                 <aside class="play-qr-card" aria-label="Phone QR code">
                   <div class="play-qr-frame">
-                    <img data-play-qr alt="QR code to open the Google Play early access link on your phone" width="180" height="180" decoding="async">
+                    <img data-play-qr alt="QR code to open Google Play early access on your phone" width="180" height="180" decoding="async">
                   </div>
                   <p class="play-qr-title">Continue on your phone</p>
-                  <p class="play-qr-caption">Scan with your Android camera to open this entry directly with your device’s Google account.</p>
+                  <p class="play-qr-caption">Scan with your Android camera to open this page on your device.</p>
                 </aside>
               </div>
-
-              <details class="play-help">
-                <summary>Help with Google accounts, “App not available”, or delays</summary>
-                <dl class="play-help-list">
-                  <div>
-                    <dt>Use the same Google account</dt>
-                    <dd>Join the Google Group and open the opt-in page with the exact Google account signed into the Play Store app on your phone. If your browser defaults to a different account, switch accounts in the top-right corner of the Google page or use a separate browser profile.</dd>
-                  </div>
-                  <div>
-                    <dt>Seeing “App not available”?</dt>
-                    <dd>This usually means the active browser account has not joined the Early Access group yet, or differs from your Play Store account. Complete step 1 under the right account, wait a minute, then open step 2 again.</dd>
-                  </div>
-                  <div>
-                    <dt>Short waiting times after joining</dt>
-                    <dd>Google Play can take a few minutes to sync group membership or test opt-in to your device. If the Play Store app still shows unavailable, close and reopen it and retry shortly.</dd>
-                  </div>
-                  <div>
-                    <dt>Parallel install &amp; transferring settings</dt>
-                    <dd>Google Play editions use separate app IDs (<code>rocks.pkb.plektra.unsovereign</code> and <code>rocks.pkb.plektra.unsovereign.nightly</code>), so they install alongside direct GitHub or F-Droid builds. To copy settings over, export a backup ZIP in Plektra’s Advanced settings and import it into the Google Play app.</dd>
-                  </div>
-                </dl>
-              </details>
             </div>
           </div>
 
-          <div class="both" data-reveal>
+          <div class="both">
             <div>
               <h3>Install both. Switch any time.</h3>
               <p>Stable and Nightly are separate apps with their own app IDs, so both fit on the same phone. Pick the active keyboard in Android’s keyboard settings. Each app keeps its own settings.</p>
@@ -980,7 +933,7 @@
             </div>
           </div>
 
-          <div class="release-statistics" aria-labelledby="statistics-heading" data-reveal>
+          <div class="release-statistics" aria-labelledby="statistics-heading">
             <h3 id="statistics-heading">Release download statistics</h3>
             <p>Current APK download counts and measurements targeting 24 and 72 hours after each release. Every measurement shows its actual time; counts combine the available APK variants.</p>
             <p id="statistics-status" role="status">Loading release statistics…</p>
@@ -994,18 +947,18 @@
       <section id="devices" class="drawn">
         <div class="rule"></div>
         <div class="wrap">
-          <div class="section-head" data-reveal>
+          <div class="section-head">
             <div>
               <h2>Physical and software keyboards.</h2>
             </div>
             <p>A selection of devices tested directly or supported by the community. Plektra supports built-in physical keyboards, Clicks keyboards and standalone touch input.</p>
           </div>
-          <div class="devices" data-reveal-group>
-            <div data-reveal><h3>Titan 2</h3><p>Release-tested. Device-specific keyboard layouts and display geometry.</p></div>
-            <div data-reveal><h3>Titan 2 Elite</h3><p>Release-tested. Device-specific keyboard layouts and display geometry.</p></div>
-            <div data-reveal><h3>Pixel 7a + Clicks</h3><p>Directly tested with the Clicks Power Keyboard.</p></div>
-            <div data-reveal><h3>Galaxy Z Fold6</h3><p>Directly tested for software keyboard use and folding behaviour, with Clicks Power Keyboard support. Further foldable improvements are planned.</p></div>
-            <div data-reveal>
+          <div class="devices">
+            <div><h3>Titan 2</h3><p>Release-tested. Device-specific keyboard layouts and display geometry.</p></div>
+            <div><h3>Titan 2 Elite</h3><p>Release-tested. Device-specific keyboard layouts and display geometry.</p></div>
+            <div><h3>Pixel 7a + Clicks</h3><p>Directly tested with the Clicks Power Keyboard.</p></div>
+            <div><h3>Galaxy Z Fold6</h3><p>Directly tested for software keyboard use and folding behaviour, with Clicks Power Keyboard support. Further foldable improvements are planned.</p></div>
+            <div>
               <h3>Clicks Communicator</h3>
               <p class="device-status">Upcoming</p>
               <p>Plektra support planned.</p>
@@ -1019,18 +972,18 @@
       <section id="build" class="drawn">
         <div class="rule"></div>
         <div class="wrap">
-          <div class="section-head" data-reveal>
+          <div class="section-head">
             <div>
               <h2>Build it yourself.</h2>
             </div>
             <p>Plektra is free software under the GNU General Public License v3.0. You need JDK 17 and the Android SDK for compile SDK 36.</p>
           </div>
-          <pre class="terminal" data-reveal><button class="copy" type="button" data-copy>Copy</button><code><span class="prompt">$ </span>git clone https://github.com/pkb-rocks/plektra.git
+          <pre class="terminal"><button class="copy" type="button" data-copy>Copy</button><code><span class="prompt">$ </span>git clone https://github.com/pkb-rocks/plektra.git
 <span class="prompt">$ </span>cd plektra
 <span class="prompt">$ </span>scripts/build-nightly-debug.sh 26.10</code></pre>
           <p class="build-note">Project structure and checks are in the <a href="https://github.com/pkb-rocks/plektra/blob/main/docs/development.md">development guide</a>. Distributed forks must use their own name, application ID and update endpoints.</p>
 
-          <div class="star-history" aria-labelledby="stars-heading" data-reveal>
+          <div class="star-history" aria-labelledby="stars-heading">
             <h3 id="stars-heading">GitHub star history</h3>
             <p>Stars over time for <a href="https://github.com/pkb-rocks/plektra/stargazers">pkb-rocks/plektra</a>.</p>
             <picture>
@@ -1170,19 +1123,9 @@
         }).catch(() => {});
       }
 
-      // Scroll reveal: once per element; items in a group start later the further right they sit.
+      // Draw section divider rules once on scroll; page content stays visible from initial paint.
       if (root.classList.contains("reveal-on")) {
         window.plektraReveal = true;
-        for (const group of document.querySelectorAll("[data-reveal-group]")) {
-          const box = group.getBoundingClientRect();
-          const items = [...group.querySelectorAll("[data-reveal]")];
-          items.forEach((item, index) => {
-            const delay = group.hasAttribute("data-stagger")
-              ? index * 0.08
-              : box.width > 0 ? ((item.getBoundingClientRect().left - box.left) / box.width) * 0.18 : 0;
-            item.style.setProperty("--delay", `${delay.toFixed(3)}s`);
-          });
-        }
         const revealer = new IntersectionObserver((entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
@@ -1190,7 +1133,7 @@
             revealer.unobserve(entry.target);
           }
         }, { rootMargin: "0px 0px -12% 0px" });
-        for (const el of document.querySelectorAll("[data-reveal], .rule")) revealer.observe(el);
+        for (const el of document.querySelectorAll(".rule")) revealer.observe(el);
       }
 
       import("/plektra/assets/contents.js?v=b28b797e09c7");
@@ -1258,6 +1201,6 @@
         } catch {}
       });
     </script>
-    <script type="module" src="/play-access.mjs"></script>
+    <script type="module" src="/play-access.mjs?v=713da260afa7"></script>
   </body>
 </html>

@@ -299,16 +299,6 @@
       .play-nightly-note { display: none; }
       [data-channel="nightly"] .play-nightly-note { display: inline; }
       .play-channel-tools { display: grid; justify-items: end; gap: 8px; }
-      .play-direct {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px 12px;
-        margin: 0;
-        font-size: .85rem;
-        color: var(--muted);
-      }
-      .play-direct a { color: var(--accent-text); text-underline-offset: 3px; }
       .play-pending {
         margin-top: 28px;
         padding: 24px;
@@ -334,7 +324,6 @@
         border: 1px solid var(--line);
         background: var(--bg);
       }
-      .play-step-primary { border-color: color-mix(in srgb, var(--accent) 42%, var(--line)); }
       .play-step-head { display: flex; align-items: flex-start; gap: 14px; }
       .play-step-num {
         width: 28px;
@@ -348,11 +337,6 @@
         background: var(--surface);
         color: var(--accent-text);
         font: 600 .85rem/1 var(--mono);
-      }
-      .play-step-primary .play-step-num {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--on-accent);
       }
       .play-step h4 { margin: 0 0 6px; font: 600 1.06rem/1.3 var(--sans); }
       .play-step p { margin: 0; color: var(--muted); font-size: .95rem; }
@@ -854,7 +838,6 @@
                   <button type="button" data-set-channel="stable" aria-pressed="true">Stable</button>
                   <button type="button" data-set-channel="nightly" aria-pressed="false">Nightly</button>
                 </div>
-                <p class="play-direct"><span>Direct links</span> <a href="/?channel=stable#google-play">Stable</a> <a href="/?channel=nightly#google-play">Nightly</a></p>
               </div>
             </div>
 
@@ -879,11 +862,11 @@
                       </div>
                     </div>
                     <div class="play-actions">
-                      <a class="btn" data-play-group>Join Google Group</a>
+                      <a class="btn primary" data-play-group>Join Google Group</a>
                     </div>
                   </div>
 
-                  <div class="play-step play-step-primary" data-play-optin-step>
+                  <div class="play-step" data-play-optin-step>
                     <div class="play-step-head">
                       <span class="play-step-num" aria-hidden="true">2</span>
                       <div>

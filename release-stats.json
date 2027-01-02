@@ -45,7 +45,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 619966095,
@@ -98,7 +98,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 623044335,
@@ -164,7 +164,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 626154944,
@@ -236,7 +236,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 631547206,
@@ -308,7 +308,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 656979007,
@@ -380,7 +380,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 676298536,
@@ -452,7 +452,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 752478284,
@@ -571,7 +571,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 876532939,
@@ -662,7 +662,7 @@
         }
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 876528024,
@@ -703,25 +703,25 @@
         "72h": null
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 986526009,
             "name": "Plektra-27.01-full.apk",
             "created_at": "2027-01-01T23:44:01Z",
-            "download_count": 0
+            "download_count": 44
           },
           {
             "asset_id": 986526703,
             "name": "Plektra-27.01-no-accessibility.apk",
             "created_at": "2027-01-01T23:44:12Z",
-            "download_count": 0
+            "download_count": 14
           },
           {
             "asset_id": 986527767,
             "name": "Plektra-27.01-fdroid.apk",
             "created_at": "2027-01-01T23:44:29Z",
-            "download_count": 0
+            "download_count": 20
           }
         ]
       }
@@ -744,32 +744,32 @@
         "72h": null
       },
       "current": {
-        "captured_at": "2027-01-01T23:57:01Z",
+        "captured_at": "2027-01-02T03:17:01Z",
         "assets": [
           {
             "asset_id": 986550663,
             "name": "Plektra-27.01-nightly.01.223919Z-full.apk",
             "created_at": "2027-01-01T23:50:26Z",
-            "download_count": 0
+            "download_count": 13
           },
           {
             "asset_id": 986552916,
             "name": "Plektra-27.01-nightly.01.223919Z-no-accessibility.apk",
             "created_at": "2027-01-01T23:50:53Z",
-            "download_count": 0
+            "download_count": 2
           },
           {
             "asset_id": 986554735,
             "name": "Plektra-27.01-nightly.01.223919Z-fdroid.apk",
             "created_at": "2027-01-01T23:51:19Z",
-            "download_count": 0
+            "download_count": 7
           }
         ]
       }
     }
   ],
-  "last_checked_at": "2027-01-01T23:57:01Z",
+  "last_checked_at": "2027-01-02T03:17:01Z",
   "next_measurement_at": "2027-01-02T23:52:08Z",
-  "next_collection_at": "2027-01-02T00:02:00Z",
-  "next_publication_at": "2027-01-02T03:17:00Z"
+  "next_collection_at": "2027-01-02T03:22:00Z",
+  "next_publication_at": "2027-01-02T23:52:08Z"
 }
